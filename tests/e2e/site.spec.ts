@@ -117,6 +117,21 @@ test.describe('vitrine de projetos', () => {
     }
   });
 
+  test('recarrega sozinho quando o site foi atualizado com a aba aberta', async ({ page }) => {
+    await page.goto('/');
+    let blocked = false;
+    // Simula o arquivo da versão anterior já removido do servidor: falha só na primeira vez.
+    await page.route(/\/assets\/CaseStudy-.*\.js$/, (route) => {
+      if (blocked) return route.continue();
+      blocked = true;
+      return route.fulfill({ status: 404, body: '' });
+    });
+    await page.getByRole('link', { name: 'Rebanho', exact: true }).click();
+    await expect(page).toHaveURL(/\/projetos\/rebanho$/);
+    await expect(page.locator('h1')).toHaveText('Rebanho');
+    expect(blocked).toBe(true);
+  });
+
   test('slug inexistente mostra página de não encontrado', async ({ page }) => {
     await page.goto('/projetos/nao-existe');
     await expect(page.locator('h1')).toHaveText('Projeto não encontrado');
