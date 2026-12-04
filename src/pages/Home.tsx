@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { About } from '@/sections/home/About';
 import { Contact } from '@/sections/home/Contact';
-import { Expertise } from '@/sections/home/Expertise';
+import { Services } from '@/sections/home/Services';
 import { Hero } from '@/sections/home/Hero';
 import { Projects } from '@/sections/home/Projects';
 
@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <Hero />
       <Projects />
-      <Expertise />
+      <Services />
       <About />
       <Contact />
     </>

@@ -1,13 +1,12 @@
 {
   "brand": {
-    "tagline": "Engenharia de software para negócios reais",
-    "role": "Estúdio de engenharia de software"
+    "tagline": "Sites, sistemas e programas sob medida para o seu negócio"
   },
   "nav": {
     "label": "Navegação principal",
     "home": "Início",
     "projects": "Projetos",
-    "expertise": "Serviços",
+    "services": "Serviços",
     "about": "Sobre",
     "contact": "Contato"
   },
@@ -46,9 +45,9 @@
   },
   "footer": {
     "rights": "© {{year}} {{brand}}. Todos os direitos reservados.",
-    "privacy": "Política de Privacidade",
     "backToTop": "Voltar ao topo",
-    "externalHint": "abre em nova aba"
+    "externalHint": "abre em nova aba",
+    "legal": "Documentos legais"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -56,10 +55,7 @@
     "back": "Voltar para o início"
   },
   "meta": {
-    "homeTitle": "{{brand}} · Engenharia de software para negócios reais",
-    "homeDescription": "Sistemas de gestão, aplicações desktop, sites e automações construídos com arquitetura limpa, testes automatizados e entrega contínua.",
-    "privacyTitle": "Política de Privacidade · {{brand}}",
-    "privacyDescription": "Como este site trata dados pessoais, em conformidade com a LGPD.",
-    "notFoundTitle": "Página não encontrada · {{brand}}"
+    "homeTitle": "{{brand}} · Sites, sistemas e programas sob medida",
+    "homeDescription": "Sites, sistemas de gestão e programas para computador feitos sob medida, do primeiro rascunho até estar no ar e funcionando."
   }
 }

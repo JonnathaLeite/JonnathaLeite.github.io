@@ -1,0 +1,320 @@
+{
+  "eyebrow": "Legal",
+  "updated": "Last updated: {{date}}",
+  "summaryTitle": "In short",
+  "translationNote": "This translation is provided for convenience. The Portuguese version is the official one and prevails in case of any discrepancy.",
+  "identity": {
+    "title": "Responsible party",
+    "owner": "Name",
+    "brand": "Brand",
+    "document": "Tax ID",
+    "city": "City",
+    "email": "Contact"
+  },
+  "documents": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How {{brand}} handles personal data on this website, in compliance with the Brazilian General Data Protection Law (LGPD).",
+      "intro": "This policy explains which personal data is processed when you visit this website or contact {{brand}}, what it is used for and what your rights are, under the Brazilian General Data Protection Law (Law No. 13,709/2018, LGPD).",
+      "summary": [
+        "This website uses no cookies, analytics, advertising or trackers.",
+        "There are no forms or sign-ups: we only receive the data you choose to send when you contact us.",
+        "Your browser stores only your theme and language preferences, which do not identify you.",
+        "You can request access, correction or deletion of your data at any time."
+      ],
+      "sections": [
+        {
+          "title": "1. Data controller",
+          "body": [
+            "The controller of the personal data processed through this website is {{owner}}, who runs {{brand}}, identified in the box at the top of this page.",
+            "Data subject requests are handled at {{email}}. As a small-scale processing agent, {{brand}} is exempt from appointing a data protection officer (LGPD art. 41 and ANPD Resolution CD/ANPD No. 2/2022), but keeps this channel to receive and answer your requests."
+          ]
+        },
+        {
+          "title": "2. Data we process",
+          "body": ["The data processed depends on how you use the website:"],
+          "list": [
+            "Browsing: the website does not collect personal data on its own. It has no forms, login, comments, cookies, advertising pixels or audience analytics.",
+            "Hosting logs: like any server, the hosting provider (GitHub Pages, by GitHub, Inc.) may record technical access data, such as IP address, date, time and browser, for security and operation of the service. {{brand}} has no access to these logs.",
+            "Contact: if you reach us by email, WhatsApp or another channel listed on the website, we process the data you choose to send, such as name, phone number, email, company and the content of your message.",
+            "Preferences: the theme and language you choose are stored in your own browser, as described in the Cookie Policy."
+          ]
+        },
+        {
+          "title": "3. Purposes and legal bases",
+          "table": {
+            "headers": ["Situation", "Purpose", "Legal basis (LGPD)"],
+            "rows": [
+              [
+                "Quote or project request",
+                "Reply, understand your needs and prepare a proposal",
+                "Pre-contractual steps at the data subject's request (art. 7, V)"
+              ],
+              [
+                "Contracted project",
+                "Perform the contract, issue documents and provide support",
+                "Performance of a contract (art. 7, V) and compliance with a legal obligation (art. 7, II)"
+              ],
+              [
+                "Other messages",
+                "Answer questions and requests",
+                "Legitimate interest (art. 7, IX), respecting your rights and expectations"
+              ],
+              [
+                "Theme and language",
+                "Remember your display choices",
+                "Stored only in your browser and never sent to us"
+              ]
+            ]
+          },
+          "note": [
+            "We do not use your data for advertising, we do not sell data and we do not make automated decisions about you."
+          ]
+        },
+        {
+          "title": "4. Who data may be shared with",
+          "body": ["We do not sell or rent personal data. It is only shared in these situations:"],
+          "list": [
+            "Providers that make the website and contact possible: GitHub, which hosts the website; Google, which provides the email service; and WhatsApp (Meta), when you choose that channel. Each one processes data under its own privacy policy.",
+            "Accounting and legal advisors, when needed to meet legal obligations related to a contract.",
+            "Public authorities, when required by law, regulation or court order."
+          ],
+          "links": [
+            {
+              "label": "GitHub Privacy Statement",
+              "href": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+            },
+            {
+              "label": "Google Privacy Policy",
+              "href": "https://policies.google.com/privacy?hl=en"
+            }
+          ]
+        },
+        {
+          "title": "5. International transfers",
+          "body": [
+            "The providers above may store data on servers outside Brazil, mainly in the United States. These transfers take place under the cases set out in LGPD art. 33, such as when they are needed to answer your contact request or perform a contract, and involve providers that adopt data protection safeguards."
+          ]
+        },
+        {
+          "title": "6. How long we keep data",
+          "body": [
+            "Contact messages that do not lead to a contract are kept for up to 12 months and then deleted.",
+            "Data related to a contract is kept while the contract is in force and afterwards for as long as needed to meet legal obligations and to exercise rights in judicial, administrative or arbitration proceedings (LGPD art. 16)."
+          ]
+        },
+        {
+          "title": "7. Security",
+          "body": [
+            "The website is served only over a secure connection (HTTPS), has no database or login area and loads no third-party scripts. Messages received are kept in restricted-access accounts, protected by appropriate technical and administrative measures (LGPD art. 46).",
+            "If a security incident occurs that may cause relevant risk or harm, you and the ANPD will be notified, as required by LGPD art. 48."
+          ]
+        },
+        {
+          "title": "8. Your rights",
+          "body": ["Under LGPD art. 18, you may request at any time:"],
+          "list": [
+            "confirmation that we process your data;",
+            "access to your data;",
+            "correction of incomplete, inaccurate or outdated data;",
+            "anonymization, blocking or deletion of unnecessary or excessive data, or data processed unlawfully;",
+            "portability of your data to another provider;",
+            "deletion of data processed based on your consent;",
+            "information about who we share your data with;",
+            "information about the possibility of not giving consent and its consequences;",
+            "withdrawal of consent;",
+            "objection to processing carried out unlawfully."
+          ],
+          "note": [
+            "To exercise these rights, write to {{email}}. We may ask you to confirm your identity to protect your data. A full answer is sent within 15 days (LGPD art. 19).",
+            "You may also file a petition with the Brazilian National Data Protection Authority (ANPD)."
+          ],
+          "links": [
+            {
+              "label": "Brazilian National Data Protection Authority (ANPD)",
+              "href": "https://www.gov.br/anpd/pt-br"
+            }
+          ]
+        },
+        {
+          "title": "9. Children and adolescents",
+          "body": [
+            "This website is aimed at businesses and professionals and is not intended for anyone under 18. We do not knowingly process data from children or adolescents; if this happens, the data will be deleted as soon as it is identified."
+          ]
+        },
+        {
+          "title": "10. Cookies and browser storage",
+          "body": [
+            "This website uses no cookies. What is stored in your browser is described in the Cookie Policy."
+          ],
+          "links": [
+            {
+              "label": "Cookie Policy",
+              "href": "/cookies"
+            }
+          ]
+        },
+        {
+          "title": "11. Changes to this policy",
+          "body": [
+            "This policy may be updated to reflect changes to the website, the services or the law. The date of the last update appears at the top of this page."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "description": "Terms of use of the {{brand}} website.",
+      "intro": "These terms govern the use of this website. By browsing it, you agree to the conditions below.",
+      "summary": [
+        "The website presents the services and projects of {{brand}}; it is not a store and makes no sales.",
+        "Quotes and engagements are formalized in a specific proposal and contract.",
+        "The website's text, design and code are protected by copyright.",
+        "Client brands and images belong to their respective owners."
+      ],
+      "sections": [
+        {
+          "title": "1. About the website",
+          "body": [
+            "This website is maintained by {{owner}}, who runs {{brand}}, and is informational: it presents website, system and software development services, as well as completed and ongoing projects.",
+            "The published content is not an offer to contract. Scope, deadlines and prices of each job are defined in a specific proposal and contract, which prevail over the information on this website."
+          ]
+        },
+        {
+          "title": "2. Permitted use",
+          "body": ["You may freely browse, read and share links to this website. You may not:"],
+          "list": [
+            "use the website for unlawful purposes or in ways that violate the rights of others;",
+            "attempt to access systems or data without authorization, or disrupt the website;",
+            "copy, reproduce or redistribute the content for commercial purposes without prior written permission."
+          ]
+        },
+        {
+          "title": "3. Intellectual property",
+          "body": [
+            "The text, design, brand identity and code of this website belong to {{brand}} and are protected by the Brazilian Copyright Law (Law No. 9,610/1998) and Industrial Property Law (Law No. 9,279/1996).",
+            "Client names, brands, logos and images are shown only to present the portfolio and belong to their respective owners. Showing them does not transfer any rights over them.",
+            "Where system screens show records, the data displayed is fictitious and created for demonstration only."
+          ]
+        },
+        {
+          "title": "4. Third-party links and websites",
+          "body": [
+            "Some projects link to demos, repositories or client websites. These addresses are the responsibility of their owners, may change or go offline without notice and follow their own policies."
+          ]
+        },
+        {
+          "title": "5. Availability and liability",
+          "body": [
+            "We strive to keep the website available and accurate, but it may undergo interruptions and maintenance. Inaccuracies will be corrected as soon as they are identified.",
+            "{{brand}} is liable for damage it causes under applicable law, including the Brazilian Consumer Protection Code where applicable. It is not liable for damage resulting from misuse of the website, from failures in the user's connection or from the content of third-party websites."
+          ]
+        },
+        {
+          "title": "6. Privacy",
+          "body": [
+            "The processing of personal data is described in the Privacy Policy, and what is stored in your browser, in the Cookie Policy."
+          ],
+          "links": [
+            {
+              "label": "Privacy Policy",
+              "href": "/privacidade"
+            },
+            {
+              "label": "Cookie Policy",
+              "href": "/cookies"
+            }
+          ]
+        },
+        {
+          "title": "7. Changes",
+          "body": [
+            "These terms may be updated at any time. The version in force is always the one published on this page, with the date of the last update at the top."
+          ]
+        },
+        {
+          "title": "8. Governing law and jurisdiction",
+          "body": [
+            "These terms are governed by Brazilian law. Any disputes will be settled in the courts of the user's domicile in consumer relationships (art. 101, I, of the Brazilian Consumer Protection Code), or in the courts of the domicile of the person responsible for the website in all other cases.",
+            "Questions about these terms can be sent to {{email}}."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "description": "This website uses no cookies. See what is stored in your browser and how to delete it.",
+      "intro": "This policy explains what cookies are, why this website does not use them and what is stored in your browser, following the LGPD and the ANPD Guidance on Cookies.",
+      "summary": [
+        "No cookies are set, either by this website or by third parties.",
+        "There are no analytics, advertising, embedded social media or trackers.",
+        "Only two preferences are kept in your browser: theme and language.",
+        "That is why the website shows no cookie consent notice."
+      ],
+      "sections": [
+        {
+          "title": "1. What cookies are",
+          "body": [
+            "Cookies are small files that a website stores in your browser to remember information between visits. They may serve essential functions, store preferences or track browsing, including by advertising companies."
+          ]
+        },
+        {
+          "title": "2. This website uses no cookies",
+          "body": [
+            "The {{brand}} website sets no cookies of its own and loads no content from other companies that could set them. Fonts, images and scripts are served by the website itself."
+          ]
+        },
+        {
+          "title": "3. What is stored in your browser",
+          "body": [
+            "To remember your choices, the website uses your browser's local storage (localStorage). Unlike a cookie, this information is never sent to any server:"
+          ],
+          "table": {
+            "headers": ["Name", "Purpose", "Duration", "Type"],
+            "rows": [
+              [
+                "theme",
+                "Remember whether you chose light or dark mode",
+                "Until you clear the website data",
+                "Preference"
+              ],
+              [
+                "lang",
+                "Remember the chosen language (Portuguese, English or Spanish)",
+                "Until you clear the website data",
+                "Preference"
+              ]
+            ]
+          },
+          "note": [
+            "These values do not identify you, are not shared and are not used for tracking. Therefore they do not require consent, but you can delete them whenever you like."
+          ]
+        },
+        {
+          "title": "4. Links to other websites",
+          "body": [
+            "When you click links to WhatsApp, email, GitHub, LinkedIn or client websites, you leave this website. From then on, the cookie and privacy policies of those services apply."
+          ]
+        },
+        {
+          "title": "5. How to delete or block",
+          "body": [
+            "You can delete this website's data in your browser's privacy settings. If you block local storage, the website keeps working; only your theme and language will not be remembered on your next visit."
+          ]
+        },
+        {
+          "title": "6. Changes",
+          "body": [
+            "If the website ever starts using cookies that require consent, this policy will be updated and your consent will be requested before anything is stored."
+          ],
+          "links": [
+            {
+              "label": "Privacy Policy",
+              "href": "/privacidade"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

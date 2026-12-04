@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { ChannelIcon } from '@/components/layout/ChannelIcon';
+import { ChannelIcon } from './ChannelIcon';
 import { primaryContact } from '@/lib/contact';
 import { ExternalLink } from './ExternalLink';
 import { buttonClasses, type ButtonVariant } from './button';

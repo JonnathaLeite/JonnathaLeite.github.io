@@ -1,5 +1,6 @@
 import { m } from 'motion/react';
 import type { ReactNode } from 'react';
+import { EASE_SMOOTH } from '@/lib/easing';
 
 interface RevealProps {
   children: ReactNode;
@@ -14,7 +15,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay, ease: EASE_SMOOTH }}
     >
       {children}
     </m.div>

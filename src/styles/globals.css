@@ -45,6 +45,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-ok: var(--ok);
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
@@ -138,7 +139,7 @@
 }
 
 .walker-hop {
-  animation: walker-hop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: walker-hop 0.45s var(--ease-smooth);
 }
 
 .walker-limb {
@@ -156,7 +157,7 @@
 
 .flip-inner {
   transform-style: preserve-3d;
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 700ms var(--ease-smooth);
 }
 
 .flip-face {

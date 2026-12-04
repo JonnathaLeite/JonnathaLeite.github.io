@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emailLink, primaryContact, whatsappLink } from '@/lib/contact';
+import { contactChannels, emailLink, primaryContact, whatsappLink } from '@/lib/contact';
 
 describe('links de contato', () => {
   it('monta o link do WhatsApp só com dígitos e mensagem codificada', () => {
@@ -27,5 +27,13 @@ describe('links de contato', () => {
       channel: 'github',
       href: github,
     });
+  });
+
+  it('lista só os canais preenchidos, na ordem de preferência', () => {
+    const config = { whatsapp: '', email: 'a@b.com', github: 'https://github.com/x', linkedin: '' };
+    expect(contactChannels('Olá', config)).toEqual([
+      { channel: 'email', href: 'mailto:a@b.com' },
+      { channel: 'github', href: 'https://github.com/x' },
+    ]);
   });
 });

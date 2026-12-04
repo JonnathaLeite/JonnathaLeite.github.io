@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { Layout } from '@/components/layout/Layout';
+import { LEGAL_PAGES } from '@/config/legal';
 import Home from '@/pages/Home';
 
 export const router = createBrowserRouter(
@@ -12,10 +13,13 @@ export const router = createBrowserRouter(
           path: 'projetos/:slug',
           lazy: async () => ({ Component: (await import('@/pages/CaseStudy')).default }),
         },
-        {
-          path: 'privacidade',
-          lazy: async () => ({ Component: (await import('@/pages/Privacy')).default }),
-        },
+        ...LEGAL_PAGES.map(({ document, path }) => ({
+          path: path.slice(1),
+          lazy: async () => {
+            const { LegalPage } = await import('@/pages/Legal');
+            return { Component: () => <LegalPage document={document} /> };
+          },
+        })),
         {
           path: '*',
           lazy: async () => ({ Component: (await import('@/pages/NotFound')).default }),

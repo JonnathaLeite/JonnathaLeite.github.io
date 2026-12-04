@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { LOCALES, type Locale } from '@/data/projects/types';
+import { LOCALES, type Locale } from '@/i18n/locales';
 import { useLocale } from '@/hooks/useLocale';
 import { cn } from '@/lib/cn';
 

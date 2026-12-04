@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import type { Locale } from '@/data/projects/types';
 import { toLocale } from '@/i18n';
+import type { Locale } from '@/i18n/locales';
 
 export function useLocale(): Locale {
   const { i18n } = useTranslation();

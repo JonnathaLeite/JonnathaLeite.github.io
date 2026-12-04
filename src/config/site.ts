@@ -1,3 +1,5 @@
+import type { Locale } from '@/i18n/locales';
+
 /**
  * Dados da marca e canais de contato. Campos vazios ocultam o canal correspondente no site.
  * Textos que mudam com o idioma (slogan, bio) ficam em src/i18n/locales/<idioma>/common.json.
@@ -5,7 +7,7 @@
 export interface SiteConfig {
   /** Nome da marca exibido no cabeçalho, rodapé e títulos. */
   name: string;
-  /** Nome do responsável, usado na seção Sobre e na Política de Privacidade. */
+  /** Nome do responsável, usado na seção Sobre e nos documentos legais. */
   owner: string;
   /** Monograma do logotipo. */
   shortName: string;
@@ -21,9 +23,13 @@ export interface SiteConfig {
   github: string;
   linkedin: string;
   available: boolean;
-  defaultLocale: 'pt-BR' | 'en' | 'es';
-  /** Data (AAAA-MM-DD) exibida na Política de Privacidade. */
-  privacyUpdatedAt: string;
+  defaultLocale: Locale;
+  /** CPF ou CNPJ exibido nos documentos legais. Vazio oculta a linha. */
+  document: string;
+  /** Cidade e UF do responsável (ex.: Ji-Paraná/RO). Vazio oculta a linha. */
+  city: string;
+  /** Data (AAAA-MM-DD) da última revisão dos documentos legais. */
+  legalUpdatedAt: string;
 }
 
 export const site: SiteConfig = {
@@ -39,5 +45,7 @@ export const site: SiteConfig = {
   linkedin: '',
   available: true,
   defaultLocale: 'pt-BR',
-  privacyUpdatedAt: '2026-12-04',
+  document: '',
+  city: '',
+  legalUpdatedAt: '2026-12-04',
 };

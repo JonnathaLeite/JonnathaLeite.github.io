@@ -92,7 +92,7 @@ export function ThemeToggle() {
       <span
         aria-hidden
         className={cn(
-          'absolute top-[3px] left-[3px] grid size-7 place-items-center rounded-full shadow-md transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          'ease-smooth absolute top-[3px] left-[3px] grid size-7 place-items-center rounded-full shadow-md transition-[transform,background-color] duration-500',
           dark
             ? 'translate-x-0 bg-[#1a1d33] text-[#8fb4ff] shadow-[0_0_12px_rgba(120,150,255,0.45)]'
             : 'translate-x-[40px] bg-white text-amber-500 shadow-[0_0_12px_rgba(251,191,36,0.55)]',
@@ -105,7 +105,7 @@ export function ThemeToggle() {
       <span
         aria-hidden
         className={cn(
-          'absolute top-[7px] transition-[left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          'ease-smooth absolute top-[7px] transition-[left] duration-500',
           dark ? 'left-[36px] text-white/85' : 'left-[7px] text-[#1f2340]',
         )}
       >

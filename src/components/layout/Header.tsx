@@ -10,6 +10,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 import { NAV_ITEMS } from './navigation';
 import { ThemeToggle } from './ThemeToggle';
+import { EASE_SMOOTH } from '@/lib/easing';
 
 export function Header() {
   const { t } = useTranslation();
@@ -92,7 +93,7 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: EASE_SMOOTH }}
             className="border-line overflow-hidden border-t md:hidden"
           >
             <Container className="py-4">

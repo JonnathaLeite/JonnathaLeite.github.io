@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router';
 import { Container } from '@/components/layout/Container';
 import { buttonClasses } from '@/components/ui/button';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { pageTitle } from '@/lib/seo';
 
 export default function NotFound({ projectMissing = false }: { projectMissing?: boolean }) {
   const { t } = useTranslation(['common', 'projects']);
@@ -12,7 +13,7 @@ export default function NotFound({ projectMissing = false }: { projectMissing?: 
   const text = projectMissing ? t('projects:case.notFoundText') : t('notFound.text');
 
   useDocumentMeta({
-    title: t('meta.notFoundTitle'),
+    title: pageTitle(t('notFound.title')),
     description: text,
     path: location.pathname,
     noindex: true,

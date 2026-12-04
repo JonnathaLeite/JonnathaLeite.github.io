@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { ChannelIcon } from '@/components/layout/ChannelIcon';
+import { ChannelIcon } from '@/components/ui/ChannelIcon';
 import { Container } from '@/components/layout/Container';
-import { availableChannels } from '@/components/layout/contactChannels';
 import { ContactButton } from '@/components/ui/ContactButton';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { Reveal } from '@/components/ui/Reveal';
+import { contactChannels } from '@/lib/contact';
 
 export function Contact() {
   const { t } = useTranslation(['home', 'common']);
   const message = t('common:cta.contactMessage');
-  const channels = availableChannels(message);
+  const channels = contactChannels(message);
 
   return (
     <section aria-labelledby="contato-title" id="contato" className="py-24 sm:py-32">
@@ -43,14 +43,14 @@ export function Contact() {
                 variant="inverse"
               />
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {channels.map((channel) => (
-                  <li key={channel.key}>
+                {channels.map((link) => (
+                  <li key={link.channel}>
                     <ExternalLink
-                      href={channel.href}
+                      href={link.href}
                       className="inline-flex items-center gap-2 opacity-70 transition-opacity hover:opacity-100"
                     >
-                      <ChannelIcon channel={channel.key} />
-                      {t(`common:channels.${channel.key}`)}
+                      <ChannelIcon channel={link.channel} />
+                      {t(`common:channels.${link.channel}`)}
                     </ExternalLink>
                   </li>
                 ))}
