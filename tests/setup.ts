@@ -33,3 +33,7 @@ class IntersectionObserverStub {
   thresholds = [];
 }
 window.IntersectionObserver ??= IntersectionObserverStub as unknown as typeof IntersectionObserver;
+
+// jsdom não desenha em canvas; os componentes tratam a ausência de contexto.
+HTMLCanvasElement.prototype.getContext = (() =>
+  null) as unknown as typeof HTMLCanvasElement.prototype.getContext;

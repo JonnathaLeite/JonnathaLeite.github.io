@@ -1,19 +1,51 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, RefreshCw } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { StatusBadge } from '@/components/ui/StatusBadge';
-import { Tag } from '@/components/ui/Tag';
 import type { Project } from '@/data/projects/types';
 import { useLocale } from '@/hooks/useLocale';
+import { categoryIcon } from './categoryIcon';
 import { ProjectCover } from './ProjectCover';
 
-const MAX_TAGS = 4;
+/** Frente do card: faixa com o tipo de projeto em linguagem simples. */
+function Banner({ project }: { project: Project }) {
+  const locale = useLocale();
+  const content = project.content[locale];
+  const Icon = categoryIcon[project.category];
+
+  return (
+    <div
+      className="relative flex size-full flex-col justify-between overflow-hidden p-6 text-white"
+      style={{
+        background: `radial-gradient(90% 110% at 0% 0%, ${project.accent}cc, transparent 62%), radial-gradient(80% 90% at 100% 100%, ${project.accent}66, transparent 60%), #0b0b10`,
+      }}
+    >
+      <div
+        aria-hidden
+        className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,.09)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.09)_1px,transparent_1px)] [mask-image:linear-gradient(135deg,#000,transparent_75%)] [background-size:28px_28px] opacity-[0.35]"
+      />
+      <Icon
+        aria-hidden
+        strokeWidth={1.2}
+        className="absolute -right-6 -bottom-8 size-44 text-white/[0.07]"
+      />
+      <span className="relative inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium tracking-wide backdrop-blur">
+        <Icon size={13} aria-hidden />
+        {content.title}
+      </span>
+      <p className="relative max-w-[16ch] text-[1.65rem] leading-[1.1] font-semibold tracking-tight text-balance sm:text-3xl">
+        {content.banner}
+      </p>
+    </div>
+  );
+}
 
 export function ProjectCard({ project }: { project: Project }) {
   const { t } = useTranslation('projects');
   const locale = useLocale();
   const content = project.content[locale];
-  const extra = project.stack.length - MAX_TAGS;
+  const [flipped, setFlipped] = useState(false);
 
   return (
     <article
@@ -21,55 +53,58 @@ export function ProjectCard({ project }: { project: Project }) {
       data-testid="project-card"
       data-slug={project.slug}
     >
-      <div className="border-line aspect-[16/10] overflow-hidden border-b">
-        <ProjectCover
-          project={project}
-          className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
+      <div
+        className="flip-scene border-line relative aspect-[16/11] border-b"
+        data-flipped={flipped}
+      >
+        <div className="flip-inner relative size-full">
+          <div className="flip-face absolute inset-0">
+            <Banner project={project} />
+          </div>
+          <div className="flip-face flip-back bg-surface-2 absolute inset-0 overflow-hidden">
+            <ProjectCover project={project} />
+            <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
+              {t('card.inside')}
+            </span>
+          </div>
+        </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setFlipped((value) => !value)}
+        aria-pressed={flipped}
+        className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur transition-colors hover:bg-black/75"
+      >
+        <RefreshCw size={12} aria-hidden />
+        {t('card.flip')}
+      </button>
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <StatusBadge status={project.status} />
-          <span className="text-subtle font-mono text-[11px] tracking-wide uppercase">
-            {t(`categories.${project.category}`)} · {project.year}
-          </span>
+          <span className="text-subtle text-xs">{t(`categories.${project.category}`)}</span>
         </div>
 
-        <h3 className="mt-5 text-xl font-semibold tracking-tight">
+        <h3 className="mt-4 text-xl font-semibold tracking-tight">
           <Link to={`/projetos/${project.slug}`} className="after:absolute after:inset-0">
             {content.title}
           </Link>
         </h3>
         <p className="text-muted mt-2 text-sm leading-relaxed">{content.summary}</p>
-        <p className="border-accent/60 text-fg/80 mt-4 border-l-2 pl-3 text-sm leading-relaxed">
-          {content.impact}
-        </p>
 
-        <div className="mt-auto flex items-end justify-between gap-4 pt-6">
-          <ul className="flex flex-wrap gap-1.5" aria-label={t('case.stack')}>
-            {project.stack.slice(0, MAX_TAGS).map((tech) => (
-              <li key={tech}>
-                <Tag>{tech}</Tag>
-              </li>
-            ))}
-            {extra > 0 && (
-              <li>
-                <Tag>+{extra}</Tag>
-              </li>
-            )}
-          </ul>
+        <span className="text-fg mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium">
+          {t('card.viewCase')}
           <span
             aria-hidden
-            className="border-line text-muted group-hover:border-fg group-hover:bg-fg group-hover:text-bg grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300"
+            className="border-line text-muted group-hover:border-fg group-hover:bg-fg group-hover:text-bg grid size-8 place-items-center rounded-full border transition-all duration-300"
           >
             <ArrowUpRight
-              size={16}
+              size={15}
               className="transition-transform duration-300 group-hover:rotate-45"
             />
           </span>
-        </div>
-        <span className="sr-only">{t('card.viewCase')}</span>
+        </span>
       </div>
     </article>
   );
