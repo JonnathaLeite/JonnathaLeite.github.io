@@ -1,0 +1,158 @@
+import { expect, test } from '@playwright/test';
+
+test.use({ locale: 'pt-BR', colorScheme: 'light' });
+
+test.describe('idioma', () => {
+  test('troca para EN e ES sem recarregar e mantém a escolha', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('h1')).toContainText('Software que resolve');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+
+    const loads: string[] = [];
+    page.on('load', () => loads.push(page.url()));
+
+    await page.getByRole('button', { name: 'English' }).first().click();
+    await expect(page.locator('h1')).toContainText('Software that solves');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.getByRole('button', { name: 'Español' }).first().click();
+    await expect(page.locator('h1')).toContainText('Software que resuelve');
+    expect(loads).toHaveLength(0);
+
+    await page.reload();
+    await expect(page.locator('h1')).toContainText('Software que resuelve');
+  });
+
+  test.describe('detecção pelo navegador', () => {
+    test.use({ locale: 'en-US' });
+    test('usa o idioma do navegador na primeira visita', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('h1')).toContainText('Software that solves');
+    });
+  });
+});
+
+test.describe('tema', () => {
+  test('alterna claro/escuro e persiste após recarregar', async ({ page }) => {
+    await page.goto('/');
+    const html = page.locator('html');
+    await expect(html).not.toHaveClass(/dark/);
+    await page.getByRole('button', { name: 'Ativar modo escuro' }).click();
+    await expect(html).toHaveClass(/dark/);
+    await page.reload();
+    await expect(html).toHaveClass(/dark/);
+    await page.getByRole('button', { name: 'Ativar modo claro' }).click();
+    await expect(html).not.toHaveClass(/dark/);
+  });
+
+  test.describe('preferência do sistema', () => {
+    test.use({ colorScheme: 'dark' });
+    test('segue o modo escuro do sistema quando não há escolha salva', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveClass(/dark/);
+    });
+  });
+});
+
+test.describe('vitrine de projetos', () => {
+  test('filtra por categoria e por busca', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.getByTestId('project-card');
+    await expect(cards).toHaveCount(3);
+
+    const filters = page.getByRole('group', { name: 'Filtrar por categoria' });
+    await filters.getByRole('button', { name: 'Web' }).click();
+    await expect(cards).toHaveCount(2);
+    await expect(page.getByTestId('results-count')).toHaveText('2 projetos');
+
+    await filters.getByRole('button', { name: 'Todos' }).click();
+    await page.getByRole('searchbox', { name: 'Buscar projetos' }).fill('wordpress');
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toHaveAttribute('data-slug', 'fernandes-sa');
+  });
+
+  test('abre o estudo de caso e permite recarregar a página', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Rebanho', exact: true }).click();
+    await expect(page).toHaveURL(/\/projetos\/rebanho$/);
+    await expect(page.locator('h1')).toHaveText('Rebanho');
+    await expect(page).toHaveTitle(/Rebanho/);
+    await expect(page.getByText('Código-fonte privado')).toBeVisible();
+
+    await page.reload();
+    await expect(page.locator('h1')).toHaveText('Rebanho');
+
+    await page.getByRole('link', { name: 'Todos os projetos' }).click();
+    await expect(page).toHaveURL(/\/#projetos$/);
+  });
+
+  test('botão "Quero um projeto parecido" abre canal externo com segurança', async ({ page }) => {
+    await page.goto('/projetos/recopa');
+    const cta = page.getByRole('link', { name: /Quero um projeto parecido/ }).first();
+    await expect(cta).toHaveAttribute('target', '_blank');
+    await expect(cta).toHaveAttribute('rel', 'noopener noreferrer');
+    const channel = await cta.getAttribute('data-channel');
+    if (channel === 'whatsapp') {
+      await expect(cta).toHaveAttribute('href', /wa\.me\/\d+\?text=.*Recopa/);
+    }
+  });
+
+  test('slug inexistente mostra página de não encontrado', async ({ page }) => {
+    await page.goto('/projetos/nao-existe');
+    await expect(page.locator('h1')).toHaveText('Projeto não encontrado');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  });
+});
+
+test.describe('segurança, privacidade e SEO', () => {
+  test('todo link externo abre em nova aba com noopener noreferrer', async ({ page }) => {
+    for (const path of ['/', '/projetos/fernandes-sa', '/privacidade']) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const external = page.locator('a[href^="http"]');
+      const count = await external.count();
+      expect(count).toBeGreaterThan(0);
+      for (let i = 0; i < count; i++) {
+        await expect(external.nth(i)).toHaveAttribute('target', '_blank');
+        await expect(external.nth(i)).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+    }
+  });
+
+  test('não faz requisições a terceiros nem grava cookies', async ({ page, context }) => {
+    const external: string[] = [];
+    page.on('request', (request) => {
+      if (!request.url().startsWith('http://localhost')) external.push(request.url());
+    });
+    await page.goto('/');
+    await page.goto('/projetos/recopa');
+    await page.waitForLoadState('networkidle');
+    expect(external).toEqual([]);
+    expect(await context.cookies()).toEqual([]);
+  });
+
+  test('política de privacidade está acessível pelo rodapé', async ({ page }) => {
+    await page.goto('/');
+    await page
+      .getByRole('contentinfo')
+      .getByRole('link', { name: 'Política de Privacidade' })
+      .click();
+    await expect(page.locator('h1')).toHaveText('Política de Privacidade');
+    await expect(page.getByText('LGPD').first()).toBeVisible();
+  });
+
+  test('páginas pré-renderizadas têm meta tags próprias', async ({ request }) => {
+    const html = await (await request.get('/projetos/recopa.html')).text();
+    expect(html).toContain(
+      '<title>Recopa · Petshop e Hospital Veterinário 24h · JL Tecnologia</title>',
+    );
+    expect(html).toMatch(
+      /<meta property="og:image" content="https:\/\/[^"]+recopa\/index-desktop\.webp"/,
+    );
+    expect(html).toContain('twitter:card');
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain('/projetos/rebanho</loc>');
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('Sitemap:');
+  });
+});
