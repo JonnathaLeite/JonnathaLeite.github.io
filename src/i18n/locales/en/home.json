@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "eyebrow": "Software engineering studio",
+    "titleStart": "Software that solves",
+    "titleHighlight": "the real problem",
+    "titleEnd": "of your business.",
+    "subtitle": "I design, build and ship management systems, desktop applications, websites and automations, with clean architecture, automated tests and continuous delivery.",
+    "stats": {
+      "projects": "projects showcased",
+      "categories": "practice areas",
+      "technologies": "technologies in use"
+    }
+  },
+  "expertise": {
+    "eyebrow": "Expertise",
+    "title": "From business rules to deploy.",
+    "subtitle": "Every delivery covers the full cycle: understanding the process, modeling the data, building the interface and making sure it keeps working.",
+    "items": {
+      "management": {
+        "title": "Management systems",
+        "text": "Records, access roles, inventory, finance, alerts and PDF and Excel reports, with tested and documented business rules."
+      },
+      "offline": {
+        "title": "Offline-first and desktop",
+        "text": "Programs that work without internet, with a single-file installer, automatic backups and remote updates."
+      },
+      "web": {
+        "title": "High-performance websites",
+        "text": "Lightweight, accessible, search-optimized pages with editable content, ready for any hosting."
+      },
+      "automation": {
+        "title": "Automation and publishing",
+        "text": "Content generators, code-generated media and CI/CD pipelines that remove manual work."
+      },
+      "quality": {
+        "title": "Quality by default",
+        "text": "Unit and end-to-end tests, linting and type checking running on every change."
+      },
+      "stack": {
+        "title": "Core stack"
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "About & engineering philosophy",
+    "title": "Technology serving the operation, not the other way around.",
+    "bio": "I'm {{owner}}, leading {{brand}}. I build custom software for businesses that need reliable everyday tools, from the farm without internet to the office that publishes content every week.",
+    "principlesTitle": "Principles",
+    "principles": {
+      "problem": {
+        "title": "Problem before tooling",
+        "text": "The stack is chosen after understanding who uses it, where, and what must not fail."
+      },
+      "data": {
+        "title": "Client data comes first",
+        "text": "Automatic backups, privacy by default and no unnecessary trackers."
+      },
+      "tests": {
+        "title": "Tested before delivery",
+        "text": "Critical flows covered by automated tests and checked on every change."
+      },
+      "simple": {
+        "title": "Simple to maintain",
+        "text": "Organized, documented code that is easy to evolve, without dependencies that don't pay off."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Have a process that deserves better software?",
+    "text": "Share the challenge. The conversation starts by understanding your business, with no commitment."
+  }
+}

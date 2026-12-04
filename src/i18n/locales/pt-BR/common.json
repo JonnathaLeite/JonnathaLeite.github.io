@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "tagline": "Engenharia de software para negócios reais",
+    "role": "Estúdio de engenharia de software"
+  },
+  "nav": {
+    "label": "Navegação principal",
+    "home": "Início",
+    "projects": "Projetos",
+    "expertise": "Especialidades",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "header": {
+    "skip": "Pular para o conteúdo",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "theme": {
+    "toLight": "Ativar modo claro",
+    "toDark": "Ativar modo escuro"
+  },
+  "language": {
+    "label": "Idioma",
+    "names": { "pt-BR": "Português", "en": "English", "es": "Español" }
+  },
+  "availability": {
+    "available": "Disponível para novos projetos",
+    "unavailable": "Agenda fechada no momento"
+  },
+  "cta": {
+    "startProject": "Iniciar um projeto",
+    "viewProjects": "Ver projetos",
+    "contactMessage": "Olá! Vi o site da {{brand}} e gostaria de conversar sobre um projeto.",
+    "contactSubject": "Novo projeto"
+  },
+  "channels": {
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "rights": "© {{year}} {{brand}}. Todos os direitos reservados.",
+    "privacy": "Política de Privacidade",
+    "backToTop": "Voltar ao topo",
+    "externalHint": "abre em nova aba"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "O endereço acessado não existe ou foi movido.",
+    "back": "Voltar para o início"
+  },
+  "meta": {
+    "homeTitle": "{{brand}} · Engenharia de software para negócios reais",
+    "homeDescription": "Sistemas de gestão, aplicações desktop, sites e automações construídos com arquitetura limpa, testes automatizados e entrega contínua.",
+    "privacyTitle": "Política de Privacidade · {{brand}}",
+    "privacyDescription": "Como este site trata dados pessoais, em conformidade com a LGPD.",
+    "notFoundTitle": "Página não encontrada · {{brand}}"
+  }
+}

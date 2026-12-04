@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "tagline": "Software engineering for real businesses",
+    "role": "Software engineering studio"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "projects": "Projects",
+    "expertise": "Expertise",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "language": {
+    "label": "Language",
+    "names": { "pt-BR": "Português", "en": "English", "es": "Español" }
+  },
+  "availability": {
+    "available": "Available for new projects",
+    "unavailable": "Fully booked at the moment"
+  },
+  "cta": {
+    "startProject": "Start a project",
+    "viewProjects": "View projects",
+    "contactMessage": "Hi! I saw the {{brand}} website and would like to talk about a project.",
+    "contactSubject": "New project"
+  },
+  "channels": {
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "rights": "© {{year}} {{brand}}. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "backToTop": "Back to top",
+    "externalHint": "opens in a new tab"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address you visited does not exist or has moved.",
+    "back": "Back to home"
+  },
+  "meta": {
+    "homeTitle": "{{brand}} · Software engineering for real businesses",
+    "homeDescription": "Management systems, desktop applications, websites and automations built with clean architecture, automated tests and continuous delivery.",
+    "privacyTitle": "Privacy Policy · {{brand}}",
+    "privacyDescription": "How this website handles personal data, in compliance with Brazil's LGPD.",
+    "notFoundTitle": "Page not found · {{brand}}"
+  }
+}

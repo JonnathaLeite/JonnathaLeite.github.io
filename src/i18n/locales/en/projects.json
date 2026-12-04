@@ -1,0 +1,63 @@
+{
+  "section": {
+    "eyebrow": "Projects",
+    "title": "Shipped work, real code.",
+    "subtitle": "Systems and websites in production, in validation or under construction. Each one with the problem it solves and the decisions behind it."
+  },
+  "filters": {
+    "label": "Filter by category",
+    "all": "All",
+    "searchLabel": "Search projects",
+    "searchPlaceholder": "Search by name or technology",
+    "clear": "Clear search",
+    "results_one": "{{count}} project",
+    "results_other": "{{count}} projects",
+    "empty": "No projects match this search.",
+    "reset": "Show all projects"
+  },
+  "categories": {
+    "ai-automation": "AI & Automation",
+    "saas": "SaaS Systems",
+    "desktop": "Desktop Systems",
+    "mobile": "Mobile Apps",
+    "web": "Web"
+  },
+  "status": {
+    "production": "In Production",
+    "mvp": "MVP",
+    "development": "In Development"
+  },
+  "card": {
+    "viewCase": "View case study",
+    "coverAlt": "{{title}} project cover"
+  },
+  "case": {
+    "back": "All projects",
+    "year": "Year",
+    "category": "Category",
+    "status": "Status",
+    "overview": "Overview",
+    "problem": "Business problem",
+    "audience": "Target audience",
+    "highlights": "Highlights",
+    "architecture": "Architecture",
+    "decisions": "Engineering decisions",
+    "stack": "Stack",
+    "gallery": "Screens",
+    "galleryPending": "Screens for this project will be published soon.",
+    "demo": "Demo",
+    "openImage": "Enlarge image",
+    "closeImage": "Close image",
+    "actions": "Actions",
+    "viewDemo": "View demo",
+    "repo": "GitHub repository",
+    "privateRepo": "Private source code",
+    "similar": "I want a similar project",
+    "similarMessage": "Hi! I saw the \"{{project}}\" project on the {{brand}} website and I want a similar one.",
+    "similarSubject": "Project similar to {{project}}",
+    "previous": "Previous project",
+    "next": "Next project",
+    "notFoundTitle": "Project not found",
+    "notFoundText": "This project does not exist or was removed from the showcase."
+  }
+}

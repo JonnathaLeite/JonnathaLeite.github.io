@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "tagline": "Ingeniería de software para negocios reales",
+    "role": "Estudio de ingeniería de software"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "expertise": "Especialidades",
+    "about": "Sobre mí",
+    "contact": "Contacto"
+  },
+  "header": {
+    "skip": "Saltar al contenido",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "theme": {
+    "toLight": "Activar modo claro",
+    "toDark": "Activar modo oscuro"
+  },
+  "language": {
+    "label": "Idioma",
+    "names": { "pt-BR": "Português", "en": "English", "es": "Español" }
+  },
+  "availability": {
+    "available": "Disponible para nuevos proyectos",
+    "unavailable": "Agenda completa por ahora"
+  },
+  "cta": {
+    "startProject": "Iniciar un proyecto",
+    "viewProjects": "Ver proyectos",
+    "contactMessage": "¡Hola! Vi el sitio de {{brand}} y me gustaría conversar sobre un proyecto.",
+    "contactSubject": "Nuevo proyecto"
+  },
+  "channels": {
+    "whatsapp": "WhatsApp",
+    "email": "Correo",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "rights": "© {{year}} {{brand}}. Todos los derechos reservados.",
+    "privacy": "Política de Privacidad",
+    "backToTop": "Volver arriba",
+    "externalHint": "se abre en una pestaña nueva"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "La dirección visitada no existe o fue movida.",
+    "back": "Volver al inicio"
+  },
+  "meta": {
+    "homeTitle": "{{brand}} · Ingeniería de software para negocios reales",
+    "homeDescription": "Sistemas de gestión, aplicaciones de escritorio, sitios web y automatizaciones construidos con arquitectura limpia, pruebas automatizadas y entrega continua.",
+    "privacyTitle": "Política de Privacidad · {{brand}}",
+    "privacyDescription": "Cómo este sitio trata los datos personales, de acuerdo con la LGPD de Brasil.",
+    "notFoundTitle": "Página no encontrada · {{brand}}"
+  }
+}
