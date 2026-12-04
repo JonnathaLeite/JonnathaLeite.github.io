@@ -35,7 +35,7 @@
           "body": ["Os dados tratados dependem de como você usa o site:"],
           "list": [
             "Navegação: o site não coleta dados pessoais por conta própria. Ele não tem formulários, login, comentários, cookies, pixels de publicidade nem ferramentas de análise de audiência.",
-            "Registros técnicos da hospedagem: como qualquer servidor, o provedor de hospedagem (GitHub Pages, do GitHub, Inc.) pode registrar dados técnicos de acesso, como endereço IP, data, hora e navegador, para segurança e funcionamento do serviço. A {{brand}} não tem acesso a esses registros.",
+            "Registros técnicos da hospedagem: como qualquer servidor, o provedor de hospedagem (Hostinger, com servidor localizado no Brasil) pode registrar dados técnicos de acesso, como endereço IP, data, hora e navegador, para segurança e funcionamento do serviço. Esses registros não são usados pela {{brand}} para identificar visitantes.",
             "Contato: se você nos chamar por e-mail, WhatsApp ou outro canal indicado no site, trataremos os dados que você mesmo enviar, como nome, telefone, e-mail, empresa e o conteúdo da mensagem.",
             "Preferências: o tema e o idioma escolhidos ficam guardados no seu próprio navegador, como descrito na Política de Cookies."
           ]
@@ -77,14 +77,14 @@
             "Não vendemos nem alugamos dados pessoais. Eles só são compartilhados nestas situações:"
           ],
           "list": [
-            "Provedores que tornam o site e o contato possíveis: o GitHub, que hospeda o site; o Google, que fornece o serviço de e-mail; e o WhatsApp (Meta), quando você escolhe esse canal. Cada um trata os dados conforme a própria política de privacidade.",
+            "Provedores que tornam o site e o contato possíveis: a Hostinger, que hospeda o site; o Google, que fornece o serviço de e-mail; e o WhatsApp (Meta), quando você escolhe esse canal. Cada um trata os dados conforme a própria política de privacidade.",
             "Profissionais de contabilidade e assessoria jurídica, quando necessário para cumprir obrigações legais ligadas a um contrato.",
             "Autoridades públicas, quando houver obrigação legal, regulatória ou ordem judicial."
           ],
           "links": [
             {
-              "label": "Declaração de privacidade do GitHub",
-              "href": "https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement"
+              "label": "Política de privacidade da Hostinger",
+              "href": "https://www.hostinger.com/legal/privacy-policy"
             },
             {
               "label": "Política de privacidade do Google",
@@ -95,7 +95,7 @@
         {
           "title": "5. Transferência internacional",
           "body": [
-            "Os provedores citados podem armazenar dados em servidores fora do Brasil, principalmente nos Estados Unidos. Essas transferências ocorrem nas hipóteses do art. 33 da LGPD, como quando são necessárias para atender ao seu pedido de contato ou para executar um contrato, e envolvem provedores que adotam garantias de proteção de dados."
+            "O site fica hospedado em servidor no Brasil. O serviço de e-mail e o WhatsApp podem armazenar dados em servidores fora do país, principalmente nos Estados Unidos. Essas transferências ocorrem nas hipóteses do art. 33 da LGPD, como quando são necessárias para atender ao seu pedido de contato ou para executar um contrato, e envolvem provedores que adotam garantias de proteção de dados."
           ]
         },
         {

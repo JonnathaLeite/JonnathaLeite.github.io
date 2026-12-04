@@ -20,6 +20,8 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    // Sem arquivos embutidos em data: URI, para a Content-Security-Policy aceitar só 'self'.
+    assetsInlineLimit: 0,
     rolldownOptions: {
       output: {
         codeSplitting: {

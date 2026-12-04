@@ -37,7 +37,7 @@ export const site: SiteConfig = {
   owner: 'Jonnatha Leite',
   shortName: 'JL',
   wordmark: ['JL Inovações', 'Tecnológicas'],
-  url: 'https://jonnathaleite.github.io',
+  url: 'https://jlinovatec.com.br',
   basePath: '/',
   email: 'leite.jonnatha@gmail.com',
   whatsapp: '',

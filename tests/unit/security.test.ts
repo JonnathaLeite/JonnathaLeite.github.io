@@ -1,0 +1,29 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const read = (path: string) => readFileSync(resolve(import.meta.dirname, '../..', path), 'utf8');
+
+describe('configuração de segurança do servidor', () => {
+  const htaccess = read('public/.htaccess');
+  const csp = htaccess.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? '';
+
+  it('define uma CSP sem unsafe-inline nem unsafe-eval', () => {
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).not.toMatch(/unsafe-(inline|eval)/);
+  });
+
+  it('bloqueia a pasta .git e resolve endereços sem extensão', () => {
+    expect(htaccess).toMatch(/\\\.git/);
+    expect(htaccess).toContain('RewriteCond %{REQUEST_FILENAME}.html -f');
+    expect(htaccess).toContain('ErrorDocument 404 /404.html');
+  });
+
+  it('o HTML não tem scripts embutidos, que a CSP bloquearia', () => {
+    const scripts = read('index.html').match(/<script\b[^>]*>/g) ?? [];
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const tag of scripts) expect(tag).toMatch(/\ssrc=/);
+  });
+});

@@ -35,7 +35,7 @@
           "body": ["The data processed depends on how you use the website:"],
           "list": [
             "Browsing: the website does not collect personal data on its own. It has no forms, login, comments, cookies, advertising pixels or audience analytics.",
-            "Hosting logs: like any server, the hosting provider (GitHub Pages, by GitHub, Inc.) may record technical access data, such as IP address, date, time and browser, for security and operation of the service. {{brand}} has no access to these logs.",
+            "Hosting logs: like any server, the hosting provider (Hostinger, with the server located in Brazil) may record technical access data, such as IP address, date, time and browser, for security and operation of the service. {{brand}} does not use these logs to identify visitors.",
             "Contact: if you reach us by email, WhatsApp or another channel listed on the website, we process the data you choose to send, such as name, phone number, email, company and the content of your message.",
             "Preferences: the theme and language you choose are stored in your own browser, as described in the Cookie Policy."
           ]
@@ -75,14 +75,14 @@
           "title": "4. Who data may be shared with",
           "body": ["We do not sell or rent personal data. It is only shared in these situations:"],
           "list": [
-            "Providers that make the website and contact possible: GitHub, which hosts the website; Google, which provides the email service; and WhatsApp (Meta), when you choose that channel. Each one processes data under its own privacy policy.",
+            "Providers that make the website and contact possible: Hostinger, which hosts the website; Google, which provides the email service; and WhatsApp (Meta), when you choose that channel. Each one processes data under its own privacy policy.",
             "Accounting and legal advisors, when needed to meet legal obligations related to a contract.",
             "Public authorities, when required by law, regulation or court order."
           ],
           "links": [
             {
-              "label": "GitHub Privacy Statement",
-              "href": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              "label": "Hostinger Privacy Policy",
+              "href": "https://www.hostinger.com/legal/privacy-policy"
             },
             {
               "label": "Google Privacy Policy",
@@ -93,7 +93,7 @@
         {
           "title": "5. International transfers",
           "body": [
-            "The providers above may store data on servers outside Brazil, mainly in the United States. These transfers take place under the cases set out in LGPD art. 33, such as when they are needed to answer your contact request or perform a contract, and involve providers that adopt data protection safeguards."
+            "The website is hosted on a server in Brazil. The email service and WhatsApp may store data on servers outside the country, mainly in the United States. These transfers take place under the cases set out in LGPD art. 33, such as when they are needed to answer your contact request or perform a contract, and involve providers that adopt data protection safeguards."
           ]
         },
         {
