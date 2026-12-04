@@ -13,8 +13,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -44,6 +44,13 @@ jobs:
         with:
           path: dist
 
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+
   deploy:
     needs: build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -54,3 +61,39 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # A Hostinger puxa a branch "hostinger" pela integração Git do hPanel (implantação automática).
+  hostinger:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+
+      - name: Publicar o build na branch hostinger
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin hostinger > /dev/null; then
+            git switch hostinger
+          else
+            git switch --orphan hostinger
+          fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "${{ runner.temp }}/site/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou no site."
+          else
+            git commit -m "deploy: ${GITHUB_SHA::7}"
+            git push origin hostinger
+          fi

@@ -115,17 +115,23 @@ Ao mudar o tratamento de dados (formulário, analytics, vídeo incorporado, chat
 
 A página do estudo de caso, o card, o filtro, os contadores da home, o `sitemap.xml` e as meta tags de compartilhamento são gerados automaticamente.
 
-## Publicação no GitHub Pages
+## Publicação
 
-O workflow `.github/workflows/deploy.yml` roda tipos, lint, formatação, testes, build e testes ponta a ponta. A cada push na `main`, ele publica o `dist/`.
+O workflow `.github/workflows/deploy.yml` roda tipos, lint, formatação, testes, build e testes ponta a ponta. Se tudo passar, a cada push na `main` ele publica o `dist/` em dois lugares:
 
-1. No repositório, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
-2. Ajuste `url` e `basePath` em `src/config/site.ts` conforme o endereço de publicação:
+| Destino                  | Endereço                          | Como                                                                                 |
+| ------------------------ | --------------------------------- | ------------------------------------------------------------------------------------ |
+| Hostinger (site oficial) | `https://jlinovatec.com.br`       | o build vai para a branch `hostinger`; a integração Git do hPanel a puxa sozinha     |
+| GitHub Pages (espelho)   | `https://jonnathaleite.github.io` | ação oficial do Pages; as páginas apontam o endereço canônico para o domínio oficial |
 
-   | Repositório                       | `url`                             | `basePath` |
-   | --------------------------------- | --------------------------------- | ---------- |
-   | `JonnathaLeite.github.io`         | `https://jonnathaleite.github.io` | `/`        |
-   | qualquer outro nome (ex.: `site`) | `https://jonnathaleite.github.io` | `/site/`   |
-   | domínio próprio                   | `https://seudominio.com.br`       | `/`        |
+### Configuração na Hostinger (uma vez)
 
-   Com domínio próprio, crie também `public/CNAME` contendo o domínio.
+1. **Arquivos → Gerenciador de Arquivos:** apague o conteúdo de `public_html` (a integração Git exige a pasta vazia).
+2. **Avançado → Git:** repositório `https://github.com/JonnathaLeite/JonnathaLeite.github.io.git`, branch `hostinger`, diretório vazio (instala em `public_html`). Clique em **Criar** e depois em **Implantar**.
+3. Ainda em **Git**, ative a **Implantação automática** e copie a URL do webhook.
+4. No GitHub, **Settings → Webhooks → Add webhook**: cole a URL em _Payload URL_ e salve com o evento _Just the push event_.
+5. **Segurança → SSL:** confirme o certificado ativo e ligue **Forçar HTTPS**.
+
+`public/.htaccess` configura o servidor da Hostinger: endereços sem `.html`, página 404, `www` para o domínio principal, bloqueio da pasta `.git`, cache e cabeçalhos de segurança (CSP restrita a `'self'`, HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`). Por causa da CSP, o HTML não tem scripts embutidos (`public/theme-init.js` aplica o tema antes da pintura) e o build não embute arquivos em `data:` URI. Um teste unitário garante essas regras.
+
+Para outro domínio ou subcaminho, ajuste `url` e `basePath` em `src/config/site.ts`.
