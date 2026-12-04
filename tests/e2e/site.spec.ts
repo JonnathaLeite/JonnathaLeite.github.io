@@ -62,7 +62,7 @@ test.describe('vitrine de projetos', () => {
     await expect(cards).toHaveCount(3);
 
     const filters = page.getByRole('group', { name: 'Filtrar por categoria' });
-    await filters.getByRole('button', { name: 'Web' }).click();
+    await filters.getByRole('button', { name: 'Sites' }).click();
     await expect(cards).toHaveCount(2);
     await expect(page.getByTestId('results-count')).toHaveText('2 projetos');
 
@@ -72,12 +72,24 @@ test.describe('vitrine de projetos', () => {
     await expect(cards.first()).toHaveAttribute('data-slug', 'fernandes-sa');
   });
 
+  test('card mostra a faixa na frente e vira para mostrar a tela', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('[data-slug="recopa"]');
+    await expect(card.getByText('Site para PetShop e Hospital Veterinário')).toBeVisible();
+    const flip = card.getByRole('button', { name: 'Ver por dentro' });
+    await flip.click();
+    await expect(flip).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.locator('.flip-scene')).toHaveAttribute('data-flipped', 'true');
+  });
+
   test('abre o estudo de caso e permite recarregar a página', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Rebanho', exact: true }).click();
     await expect(page).toHaveURL(/\/projetos\/rebanho$/);
     await expect(page.locator('h1')).toHaveText('Rebanho');
     await expect(page).toHaveTitle(/Rebanho/);
+    await expect(page.getByText('Código-fonte privado')).toBeHidden();
+    await page.getByText('Detalhes técnicos').click();
     await expect(page.getByText('Código-fonte privado')).toBeVisible();
 
     await page.reload();
@@ -151,9 +163,7 @@ test.describe('segurança, privacidade e SEO', () => {
 
   test('páginas pré-renderizadas têm meta tags próprias', async ({ request }) => {
     const html = await (await request.get('/projetos/recopa.html')).text();
-    expect(html).toContain(
-      `<title>Recopa · Petshop e Hospital Veterinário 24h · ${site.name}</title>`,
-    );
+    expect(html).toContain(`<title>Recopa · ${site.name}</title>`);
     expect(html).toMatch(
       /<meta property="og:image" content="https:\/\/[^"]+recopa\/index-desktop\.webp"/,
     );

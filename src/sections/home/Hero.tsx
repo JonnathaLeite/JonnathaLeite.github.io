@@ -5,31 +5,24 @@ import { Link } from 'react-router';
 import { Container } from '@/components/layout/Container';
 import { ContactButton } from '@/components/ui/ContactButton';
 import { buttonClasses } from '@/components/ui/button';
+import { InteractiveGrid } from '@/components/ui/InteractiveGrid';
 import { site } from '@/config/site';
-import { projects, usedCategories } from '@/data/projects';
 import { cn } from '@/lib/cn';
-import { rankedStack } from '@/lib/stack';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const { t } = useTranslation(['home', 'common']);
 
-  const stats = [
-    { value: projects.length, label: t('hero.stats.projects') },
-    { value: usedCategories().length, label: t('hero.stats.categories') },
-    { value: rankedStack(projects).length, label: t('hero.stats.technologies') },
-  ];
-
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      className="relative isolate flex min-h-[92svh] items-center overflow-hidden pt-32 pb-24 sm:pt-36 sm:pb-32"
     >
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      <InteractiveGrid className="-z-10 [mask-image:radial-gradient(ellipse_95%_90%_at_50%_35%,#000_45%,transparent_100%)]" />
       <div
         aria-hidden
-        className="bg-accent/15 pointer-events-none absolute -top-40 left-1/2 -z-10 h-[480px] w-[880px] -translate-x-1/2 rounded-full blur-3xl"
+        className="bg-accent/15 pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[960px] -translate-x-1/2 rounded-full blur-3xl"
       />
 
       <Container>
@@ -107,25 +100,6 @@ export function Hero() {
             />
           </Link>
         </m.div>
-
-        <m.dl
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="divide-line border-line mt-20 grid max-w-2xl grid-cols-3 divide-x border-y"
-        >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col-reverse justify-end px-4 py-5 first:pl-0 sm:px-6"
-            >
-              <dt className="text-muted mt-1 text-xs sm:text-sm">{stat.label}</dt>
-              <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </m.dl>
       </Container>
     </section>
   );

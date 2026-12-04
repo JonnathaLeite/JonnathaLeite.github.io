@@ -14,6 +14,7 @@
   --accent-fg: #ffffff;
   --accent-soft: #e9ebff;
   --ok: #128a4b;
+  --grid-line: rgba(13, 13, 15, 0.1);
 }
 
 .dark {
@@ -28,6 +29,7 @@
   --accent-fg: #0b0b10;
   --accent-soft: #1b1d3a;
   --ok: #3ddc84;
+  --grid-line: rgba(255, 255, 255, 0.095);
 }
 
 @theme inline {
@@ -91,6 +93,93 @@
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Bonequinho do seletor de tema */
+@keyframes walker-path {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  47% {
+    transform: translateX(var(--walk-range)) scaleX(1);
+  }
+  50% {
+    transform: translateX(var(--walk-range)) scaleX(-1);
+  }
+  97% {
+    transform: translateX(0) scaleX(-1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes walker-step {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(28deg);
+  }
+}
+
+@keyframes walker-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-9px);
+  }
+}
+
+.walker-path {
+  animation: walker-path 6s linear infinite;
+}
+
+.walker-hop {
+  animation: walker-hop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.walker-limb {
+  animation: walker-step 0.42s ease-in-out infinite alternate;
+}
+
+.walker-limb-alt {
+  animation-direction: alternate-reverse;
+}
+
+/* Card com frente e verso */
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-scene[data-flipped='true'] .flip-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .group:hover .flip-scene:not([data-flipped='true']) .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .group:hover .flip-scene[data-flipped='true'] .flip-inner {
+    transform: rotateY(0deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
