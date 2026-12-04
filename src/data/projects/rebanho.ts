@@ -1,5 +1,7 @@
 import { defineProject } from './types';
 
+const base = 'images/projects/rebanho';
+
 export default defineProject({
   slug: 'rebanho',
   category: 'desktop',
@@ -26,27 +28,76 @@ export default defineProject({
     'GitHub Actions',
   ],
   links: {},
-  media: { gallery: [] },
+  media: {
+    cover: {
+      src: `${base}/animais-desktop.webp`,
+      variant: 'desktop',
+      alt: {
+        'pt-BR': 'Lista de animais do rebanho de corte com brinco, categoria, idade, peso e raça',
+        en: 'Beef herd animal list with tag, category, age, weight and breed',
+        es: 'Lista de animales del rebaño de carne con caravana, categoría, edad, peso y raza',
+      },
+    },
+    gallery: [
+      {
+        src: `${base}/inicio-desktop.webp`,
+        variant: 'desktop',
+        alt: {
+          'pt-BR': 'Menu principal com as áreas do sistema em botões grandes',
+          en: 'Main menu with the system areas as large buttons',
+          es: 'Menú principal con las áreas del sistema en botones grandes',
+        },
+      },
+      {
+        src: `${base}/ficha-desktop.webp`,
+        variant: 'desktop',
+        alt: {
+          'pt-BR': 'Ficha do animal com último peso, lote, idade, raça e ganho de peso',
+          en: 'Animal record with last weight, lot, age, breed and weight gain',
+          es: 'Ficha del animal con último peso, lote, edad, raza y ganancia de peso',
+        },
+      },
+      {
+        src: `${base}/pesagens-desktop.webp`,
+        variant: 'desktop',
+        alt: {
+          'pt-BR': 'Tela de pesagem no curral: brinco, peso e gravar',
+          en: 'Corral weighing screen: tag, weight and save',
+          es: 'Pantalla de pesaje en el corral: caravana, peso y guardar',
+        },
+      },
+      {
+        src: `${base}/animais-mobile.webp`,
+        variant: 'mobile',
+        alt: {
+          'pt-BR': 'Lista de animais em uma tela estreita',
+          en: 'Animal list on a narrow screen',
+          es: 'Lista de animales en una pantalla angosta',
+        },
+      },
+    ],
+  },
   content: {
     'pt-BR': {
       title: 'Rebanho',
+      banner: 'Software de Gestão de Rebanho de Gado',
       summary:
-        'Sistema de gestão de gado de corte e de leite que roda no computador da fazenda, sem depender de internet.',
+        'Programa para controlar o gado de corte e de leite da fazenda, que funciona mesmo sem internet.',
       impact:
-        'Pesagem, sanidade, reprodução, ordenha, estoque e financeiro em um único programa instalado com um clique e atualizado sozinho.',
+        'Pesagens, vacinas, partos, ordenha e contas, que antes ficavam em cadernos e planilhas, agora estão em um só programa no computador da fazenda.',
       overview:
-        'Aplicação desktop para o produtor rural controlar o rebanho de corte e de leite no dia a dia. O backend em Python serve a interface React localmente e uma janela nativa a abre como um programa comum. Toda a regra de negócio fica no servidor local, testada de ponta a ponta.',
+        'O Rebanho é um programa instalado no computador da fazenda para acompanhar o gado no dia a dia. O produtor cadastra os animais, registra pesagens, vacinas, partos e a produção de leite, e o sistema faz as contas sozinho.',
       problem:
-        'Fazendas costumam ter internet instável ou inexistente no curral, e os controles ficam espalhados entre cadernos e planilhas. Isso dificulta calcular ganho de peso, respeitar a carência de medicamentos, acompanhar a reprodução e saber o custo real de cada lote.',
+        'Na fazenda, a internet costuma falhar justamente no curral, e as anotações ficam espalhadas em cadernos e planilhas. Assim fica difícil saber quanto cada animal engordou, quando um animal vacinado pode ser vendido ou quanto cada lote está custando.',
       audience:
-        'Produtores de gado de corte, de leite ou com os dois rebanhos, e as equipes que lançam os dados no curral, com perfis de administrador, gerente e operador.',
+        'Produtores de gado de corte, de leite ou dos dois, e as pessoas da equipe que fazem os lançamentos no curral.',
       highlights: [
-        'Funciona 100% offline; os dados ficam numa pasta separada do programa, preservada em atualizações.',
-        'Telas de curral para lançamento em sequência, com botões grandes para notebook ou tablet.',
-        'Cálculos zootécnicos: GMD, arrobas, lotação em UA/ha, DEL, carência e projeção de abate.',
-        'Central de alertas: carência, partos, diagnósticos, IATF, desmama, secagem, estoque e contas vencidas.',
-        'Ação "Enviar para Corte" transfere animais do leite mantendo todo o histórico.',
-        'Backup diário automático, cópia para pendrive e backup antes de cada atualização ou migração.',
+        'Funciona sem internet, direto no computador da fazenda.',
+        'Telas com botões grandes para lançar pesagens e ordenhas em sequência, no curral.',
+        'Calcula sozinho o ganho de peso, as arrobas e a previsão de abate.',
+        'Avisa sobre vacinas, partos, desmama, estoque baixo e contas a vencer.',
+        'Faz cópia de segurança dos dados todos os dias, com opção de salvar em pendrive.',
+        'Instala com um clique e se atualiza sozinho quando há internet.',
       ],
       architecture: [
         {
@@ -95,23 +146,24 @@ export default defineProject({
     },
     en: {
       title: 'Rebanho',
+      banner: 'Cattle Herd Management Software',
       summary:
-        'Beef and dairy cattle management system that runs on the farm computer with no internet dependency.',
+        'Software to manage beef and dairy cattle on the farm, and it works even without internet.',
       impact:
-        'Weighing, animal health, breeding, milking, inventory and finance in a single program, installed in one click and updated automatically.',
+        'Weighings, vaccines, calvings, milking and bills, once scattered across notebooks and spreadsheets, now live in a single program on the farm computer.',
       overview:
-        'Desktop application for ranchers to manage beef and dairy herds day to day. A Python backend serves the React interface locally and a native window opens it like any regular program. All business rules live on the local server and are tested end to end.',
+        'Rebanho is a program installed on the farm computer to follow the herd day to day. The rancher registers the animals, records weighings, vaccines, calvings and milk production, and the system does the math.',
       problem:
-        'Farms often have unstable or no internet at the corral, and records end up scattered across notebooks and spreadsheets. That makes it hard to compute weight gain, respect drug withdrawal periods, track breeding and know the real cost of each lot.',
+        'On the farm, the internet tends to fail right at the corral, and notes end up scattered across notebooks and spreadsheets. That makes it hard to know how much each animal gained, when a vaccinated animal can be sold or how much each lot is costing.',
       audience:
-        'Beef, dairy and mixed cattle producers and the teams entering data at the corral, with administrator, manager and operator roles.',
+        'Beef, dairy and mixed cattle ranchers, and the team members who record data at the corral.',
       highlights: [
-        'Works 100% offline; data lives in a folder separate from the program and survives updates.',
-        'Corral screens for sequential data entry, with large buttons for laptops or tablets.',
-        'Livestock calculations: average daily gain, carcass arrobas, stocking rate in AU/ha, days in milk, withdrawal periods and slaughter projection.',
-        'Alert center: withdrawal periods, calvings, pregnancy checks, FTAI, weaning, drying off, inventory and overdue bills.',
-        '"Send to Beef" action moves dairy animals to the beef herd while keeping their full history.',
-        'Automatic daily backup, copy to USB drive and backup before every update or migration.',
+        'Works without internet, right on the farm computer.',
+        'Screens with large buttons to record weighings and milkings one after another at the corral.',
+        'Automatically calculates weight gain, carcass weight and slaughter forecast.',
+        'Reminders for vaccines, calvings, weaning, low stock and upcoming bills.',
+        'Backs up the data every day, with the option to save to a USB drive.',
+        'Installs in one click and updates itself when online.',
       ],
       architecture: [
         {
@@ -160,23 +212,24 @@ export default defineProject({
     },
     es: {
       title: 'Rebanho',
+      banner: 'Software de Gestión de Ganado',
       summary:
-        'Sistema de gestión de ganado de carne y de leche que funciona en la computadora de la finca, sin depender de internet.',
+        'Programa para controlar el ganado de carne y de leche de la finca, que funciona incluso sin internet.',
       impact:
-        'Pesaje, sanidad, reproducción, ordeño, inventario y finanzas en un único programa, instalado con un clic y actualizado automáticamente.',
+        'Pesajes, vacunas, partos, ordeño y cuentas, que antes quedaban en cuadernos y planillas, ahora están en un solo programa en la computadora de la finca.',
       overview:
-        'Aplicación de escritorio para que el productor rural controle el rebaño de carne y de leche en el día a día. El backend en Python sirve la interfaz React localmente y una ventana nativa la abre como un programa común. Toda la lógica de negocio vive en el servidor local y se prueba de punta a punta.',
+        'Rebanho es un programa instalado en la computadora de la finca para seguir el ganado en el día a día. El productor registra los animales, los pesajes, las vacunas, los partos y la producción de leche, y el sistema hace las cuentas solo.',
       problem:
-        'Las fincas suelen tener internet inestable o inexistente en el corral, y los registros quedan dispersos entre cuadernos y planillas. Eso dificulta calcular la ganancia de peso, respetar el período de retiro de medicamentos, seguir la reproducción y conocer el costo real de cada lote.',
+        'En la finca, internet suele fallar justo en el corral, y las anotaciones quedan dispersas en cuadernos y planillas. Así es difícil saber cuánto engordó cada animal, cuándo se puede vender un animal vacunado o cuánto cuesta cada lote.',
       audience:
-        'Productores de ganado de carne, de leche o mixtos, y los equipos que registran datos en el corral, con perfiles de administrador, gerente y operador.',
+        'Productores de ganado de carne, de leche o de ambos, y las personas del equipo que registran los datos en el corral.',
       highlights: [
-        'Funciona 100% sin conexión; los datos quedan en una carpeta separada del programa y se conservan en las actualizaciones.',
-        'Pantallas de corral para registro en secuencia, con botones grandes para notebook o tablet.',
-        'Cálculos zootécnicos: ganancia diaria, arrobas, carga animal en UA/ha, días en lactancia, retiro y proyección de faena.',
-        'Central de alertas: retiro, partos, diagnósticos, IATF, destete, secado, inventario y cuentas vencidas.',
-        'La acción "Enviar a Carne" transfiere animales del rebaño lechero conservando todo su historial.',
-        'Copia de seguridad diaria automática, copia a pendrive y respaldo antes de cada actualización o migración.',
+        'Funciona sin internet, directo en la computadora de la finca.',
+        'Pantallas con botones grandes para registrar pesajes y ordeños en secuencia, en el corral.',
+        'Calcula solo la ganancia de peso, las arrobas y la previsión de faena.',
+        'Avisa sobre vacunas, partos, destete, stock bajo y cuentas por vencer.',
+        'Hace copia de seguridad de los datos todos los días, con opción de guardar en pendrive.',
+        'Se instala con un clic y se actualiza solo cuando hay internet.',
       ],
       architecture: [
         {

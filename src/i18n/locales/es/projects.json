@@ -1,14 +1,14 @@
 {
   "section": {
     "eyebrow": "Proyectos",
-    "title": "Trabajo entregado, código real.",
-    "subtitle": "Sistemas y sitios en producción, en validación o en construcción. Cada uno con el problema que resuelve y las decisiones detrás."
+    "title": "Proyectos realizados.",
+    "subtitle": "Algunos de los sitios y sistemas que he desarrollado. Pasa el mouse sobre un proyecto, o toca \"Ver por dentro\", para ver cómo es por dentro."
   },
   "filters": {
     "label": "Filtrar por categoría",
     "all": "Todos",
     "searchLabel": "Buscar proyectos",
-    "searchPlaceholder": "Buscar por nombre o tecnología",
+    "searchPlaceholder": "Buscar proyecto",
     "clear": "Limpiar búsqueda",
     "results_one": "{{count}} proyecto",
     "results_other": "{{count}} proyectos",
@@ -16,40 +16,42 @@
     "reset": "Ver todos los proyectos"
   },
   "categories": {
-    "ai-automation": "IA y Automatizaciones",
-    "saas": "Sistemas SaaS",
-    "desktop": "Sistemas de Escritorio",
-    "mobile": "Aplicaciones Móviles",
-    "web": "Web"
+    "ai-automation": "Automatizaciones",
+    "saas": "Sistemas en línea",
+    "desktop": "Programas de computadora",
+    "mobile": "Aplicaciones móviles",
+    "web": "Sitios web"
   },
   "status": {
-    "production": "En Producción",
-    "mvp": "MVP",
-    "development": "En Desarrollo"
+    "production": "En línea",
+    "mvp": "Primera versión",
+    "development": "En desarrollo"
   },
   "card": {
-    "viewCase": "Ver caso de estudio",
-    "coverAlt": "Portada del proyecto {{title}}"
+    "viewCase": "Ver proyecto",
+    "coverAlt": "Portada del proyecto {{title}}",
+    "flip": "Ver por dentro",
+    "inside": "Por dentro del proyecto"
   },
   "case": {
     "back": "Todos los proyectos",
     "year": "Año",
     "category": "Categoría",
     "status": "Estado",
-    "overview": "Visión general",
-    "problem": "Problema de negocio",
-    "audience": "Público objetivo",
-    "highlights": "Destacados",
-    "architecture": "Arquitectura",
-    "decisions": "Decisiones de ingeniería",
-    "stack": "Stack utilizada",
+    "overview": "Sobre el proyecto",
+    "problem": "El desafío",
+    "audience": "Para quién es",
+    "highlights": "Lo que ofrece el proyecto",
+    "architecture": "Estructura",
+    "decisions": "Decisiones",
+    "stack": "Tecnologías",
     "gallery": "Pantallas",
     "galleryPending": "Las pantallas de este proyecto se publicarán pronto.",
     "demo": "Demostración",
     "openImage": "Ampliar imagen",
     "closeImage": "Cerrar imagen",
     "actions": "Acciones",
-    "viewDemo": "Ver demo",
+    "viewDemo": "Ver demostración",
     "repo": "Repositorio en GitHub",
     "privateRepo": "Código fuente privado",
     "similar": "Quiero un proyecto parecido",
@@ -58,6 +60,8 @@
     "previous": "Proyecto anterior",
     "next": "Próximo proyecto",
     "notFoundTitle": "Proyecto no encontrado",
-    "notFoundText": "Este proyecto no existe o fue retirado de la vitrina."
+    "notFoundText": "Este proyecto no existe o fue retirado de la vitrina.",
+    "technical": "Detalles técnicos",
+    "technicalHint": "Para quien es del área: tecnologías, estructura y decisiones del proyecto."
   }
 }

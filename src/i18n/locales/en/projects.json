@@ -1,14 +1,14 @@
 {
   "section": {
     "eyebrow": "Projects",
-    "title": "Shipped work, real code.",
-    "subtitle": "Systems and websites in production, in validation or under construction. Each one with the problem it solves and the decisions behind it."
+    "title": "Completed projects.",
+    "subtitle": "Some of the websites and systems I have built. Hover over a project, or tap \"See inside\", to see what it looks like inside."
   },
   "filters": {
     "label": "Filter by category",
     "all": "All",
     "searchLabel": "Search projects",
-    "searchPlaceholder": "Search by name or technology",
+    "searchPlaceholder": "Search projects",
     "clear": "Clear search",
     "results_one": "{{count}} project",
     "results_other": "{{count}} projects",
@@ -16,33 +16,35 @@
     "reset": "Show all projects"
   },
   "categories": {
-    "ai-automation": "AI & Automation",
-    "saas": "SaaS Systems",
-    "desktop": "Desktop Systems",
-    "mobile": "Mobile Apps",
-    "web": "Web"
+    "ai-automation": "Automation",
+    "saas": "Online systems",
+    "desktop": "Desktop software",
+    "mobile": "Mobile apps",
+    "web": "Websites"
   },
   "status": {
-    "production": "In Production",
-    "mvp": "MVP",
-    "development": "In Development"
+    "production": "Live",
+    "mvp": "First version",
+    "development": "In development"
   },
   "card": {
-    "viewCase": "View case study",
-    "coverAlt": "{{title}} project cover"
+    "viewCase": "View project",
+    "coverAlt": "{{title}} project cover",
+    "flip": "See inside",
+    "inside": "Inside the project"
   },
   "case": {
     "back": "All projects",
     "year": "Year",
     "category": "Category",
     "status": "Status",
-    "overview": "Overview",
-    "problem": "Business problem",
-    "audience": "Target audience",
-    "highlights": "Highlights",
-    "architecture": "Architecture",
-    "decisions": "Engineering decisions",
-    "stack": "Stack",
+    "overview": "About the project",
+    "problem": "The challenge",
+    "audience": "Who it is for",
+    "highlights": "What the project offers",
+    "architecture": "Structure",
+    "decisions": "Decisions",
+    "stack": "Technologies",
     "gallery": "Screens",
     "galleryPending": "Screens for this project will be published soon.",
     "demo": "Demo",
@@ -58,6 +60,8 @@
     "previous": "Previous project",
     "next": "Next project",
     "notFoundTitle": "Project not found",
-    "notFoundText": "This project does not exist or was removed from the showcase."
+    "notFoundText": "This project does not exist or was removed from the showcase.",
+    "technical": "Technical details",
+    "technicalHint": "For tech folks: technologies, structure and project decisions."
   }
 }

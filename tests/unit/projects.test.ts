@@ -29,6 +29,7 @@ describe('catálogo de projetos', () => {
         const content = project.content[locale];
         for (const key of [
           'title',
+          'banner',
           'summary',
           'impact',
           'overview',

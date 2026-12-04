@@ -80,23 +80,23 @@ export default defineProject({
   content: {
     'pt-BR': {
       title: 'Fernandes & Sá Advocacia',
-      summary:
-        'Site institucional e blog de um escritório de Direito Previdenciário, gerado a partir de uma única fonte.',
+      banner: 'Site para Escritório de Advocacia',
+      summary: 'Site e blog de um escritório especializado em aposentadorias e benefícios do INSS.',
       impact:
-        'O mesmo conteúdo publica um site estático rápido e um tema WordPress completo, além de gerar capas e vídeos das dúvidas frequentes.',
+        'Um site profissional com artigos e vídeos que explicam, em linguagem simples, as dúvidas mais comuns dos clientes do escritório.',
       overview:
-        'Site do escritório Fernandes & Sá, em Ji-Paraná (RO), com serviços, profissionais, dúvidas em vídeo, blog, contato e políticas. Um gerador em Python, usando só a biblioteca padrão, monta as páginas a partir da pasta de fonte e entrega o resultado em dois formatos: site estático e tema WordPress.',
+        'Site do escritório Fernandes & Sá, em Ji-Paraná (RO), com serviços, profissionais, dúvidas respondidas em vídeo, blog, contato e políticas. O mesmo conteúdo pode ser publicado como site simples ou em WordPress, onde o próprio escritório escreve e publica os artigos.',
       problem:
-        'O escritório precisava de presença profissional com conteúdo informativo frequente, liberdade para escolher entre hospedagem estática ou WordPress e publicidade dentro das regras da OAB.',
+        'O escritório precisava de uma presença profissional na internet, publicar conteúdo informativo com frequência e seguir as regras de publicidade da OAB.',
       audience:
-        'Pessoas que buscam orientação sobre aposentadorias, BPC/LOAS, benefícios por incapacidade, pensões e recursos ao INSS.',
+        'Pessoas que buscam orientação sobre aposentadoria, BPC/LOAS, auxílio-doença, pensão e recursos ao INSS.',
       highlights: [
-        'Uma fonte, dois destinos: links resolvidos para páginas estáticas ou para rotas do WordPress.',
-        'Marcador sem valor interrompe a geração, evitando publicar página quebrada.',
-        'Vídeos das dúvidas frequentes e capas dos artigos gerados por código com Pillow e FFmpeg.',
-        'Pacotes de publicação prontos para a Hostinger: site estático, tema e exportação dos artigos.',
-        'Nenhum serviço de terceiros carregado por padrão, exceto o mapa na página de contato.',
-        'Acessibilidade com navegação por teclado, foco visível e respeito a prefers-reduced-motion.',
+        'Páginas de serviços que explicam cada benefício do INSS de forma clara.',
+        'Dúvidas frequentes respondidas em vídeos curtos.',
+        'Blog para o escritório publicar artigos.',
+        'Pode ser publicado como site simples ou em WordPress, conforme a necessidade do cliente.',
+        'Sem rastreadores de terceiros, respeitando a privacidade de quem visita.',
+        'Fácil de usar no celular e acessível para quem navega pelo teclado.',
       ],
       architecture: [
         {
@@ -140,23 +140,24 @@ export default defineProject({
     },
     en: {
       title: 'Fernandes & Sá Advocacia',
+      banner: 'Law Firm Website',
       summary:
-        'Corporate website and blog for a social security law firm, generated from a single source.',
+        'Website and blog for a law firm specialized in retirement and social security benefits.',
       impact:
-        'The same content publishes a fast static site and a complete WordPress theme, and also renders article covers and FAQ videos.',
+        'A professional website with articles and videos that explain, in plain language, the questions clients ask most.',
       overview:
-        'Website for the Fernandes & Sá law firm, in Ji-Paraná (Rondônia, Brazil), with services, team, video FAQs, blog, contact and policies. A Python generator using only the standard library builds the pages from a source folder and outputs two formats: a static site and a WordPress theme.',
+        'Website for the Fernandes & Sá law firm, in Ji-Paraná (Rondônia, Brazil), with services, team, questions answered in video, blog, contact and policies. The same content can be published as a simple website or on WordPress, where the firm writes and publishes its own articles.',
       problem:
-        'The firm needed a professional presence with frequent informative content, the freedom to choose static hosting or WordPress, and advertising within the Brazilian Bar Association rules.',
+        'The firm needed a professional online presence, to publish informative content often and to follow the Brazilian Bar Association advertising rules.',
       audience:
-        'People seeking guidance on retirement, BPC/LOAS assistance, disability benefits, pensions and appeals to the Brazilian social security institute (INSS).',
+        'People seeking guidance on retirement, disability and survivor benefits, and appeals to the Brazilian social security agency (INSS).',
       highlights: [
-        'One source, two targets: links resolve to static pages or to WordPress routes.',
-        'A placeholder without a value stops the build, preventing a broken page from being published.',
-        'FAQ videos and article covers produced in code with Pillow and FFmpeg.',
-        'Deployment packages ready for Hostinger: static site, theme and article export.',
-        'No third-party services loaded by default, except the map on the contact page.',
-        'Accessibility with keyboard navigation, visible focus and respect for prefers-reduced-motion.',
+        'Service pages that clearly explain each social security benefit.',
+        'Frequently asked questions answered in short videos.',
+        'Blog for the firm to publish articles.',
+        "Can be published as a simple website or on WordPress, depending on the client's needs.",
+        "No third-party trackers, respecting visitors' privacy.",
+        'Easy to use on phones and accessible for keyboard users.',
       ],
       architecture: [
         {
@@ -200,23 +201,24 @@ export default defineProject({
     },
     es: {
       title: 'Fernandes & Sá Advocacia',
+      banner: 'Sitio para Despacho de Abogados',
       summary:
-        'Sitio institucional y blog de un estudio de derecho previsional, generado a partir de una única fuente.',
+        'Sitio y blog de un despacho especializado en jubilaciones y beneficios de la seguridad social.',
       impact:
-        'El mismo contenido publica un sitio estático rápido y un tema completo de WordPress, además de generar portadas y videos de las preguntas frecuentes.',
+        'Un sitio profesional con artículos y videos que explican, en lenguaje simple, las dudas más comunes de los clientes del despacho.',
       overview:
-        'Sitio del estudio Fernandes & Sá, en Ji-Paraná (Rondônia, Brasil), con servicios, profesionales, preguntas en video, blog, contacto y políticas. Un generador en Python, que usa solo la biblioteca estándar, arma las páginas a partir de una carpeta de fuentes y entrega dos formatos: sitio estático y tema de WordPress.',
+        'Sitio del despacho Fernandes & Sá, en Ji-Paraná (Rondônia, Brasil), con servicios, profesionales, dudas respondidas en video, blog, contacto y políticas. El mismo contenido puede publicarse como sitio simple o en WordPress, donde el propio despacho escribe y publica los artículos.',
       problem:
-        'El estudio necesitaba presencia profesional con contenido informativo frecuente, libertad para elegir entre hosting estático o WordPress y publicidad dentro de las reglas del Colegio de Abogados de Brasil.',
+        'El despacho necesitaba una presencia profesional en internet, publicar contenido informativo con frecuencia y seguir las reglas de publicidad del Colegio de Abogados de Brasil.',
       audience:
-        'Personas que buscan orientación sobre jubilaciones, asistencia BPC/LOAS, beneficios por incapacidad, pensiones y recursos ante el instituto de seguridad social de Brasil (INSS).',
+        'Personas que buscan orientación sobre jubilación, beneficios por incapacidad, pensiones y recursos ante la seguridad social brasileña (INSS).',
       highlights: [
-        'Una fuente, dos destinos: los enlaces se resuelven a páginas estáticas o a rutas de WordPress.',
-        'Un marcador sin valor detiene la generación y evita publicar una página rota.',
-        'Videos de preguntas frecuentes y portadas de artículos generados por código con Pillow y FFmpeg.',
-        'Paquetes de publicación listos para Hostinger: sitio estático, tema y exportación de artículos.',
-        'Ningún servicio de terceros cargado por defecto, salvo el mapa en la página de contacto.',
-        'Accesibilidad con navegación por teclado, foco visible y respeto a prefers-reduced-motion.',
+        'Páginas de servicios que explican cada beneficio de forma clara.',
+        'Preguntas frecuentes respondidas en videos cortos.',
+        'Blog para que el despacho publique artículos.',
+        'Puede publicarse como sitio simple o en WordPress, según la necesidad del cliente.',
+        'Sin rastreadores de terceros, respetando la privacidad de quien visita.',
+        'Fácil de usar en el celular y accesible para quien navega con el teclado.',
       ],
       architecture: [
         {

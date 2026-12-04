@@ -18,7 +18,10 @@ export interface Decision {
 }
 
 export interface ProjectContent {
+  /** Nome do projeto ou do cliente. */
   title: string;
+  /** Faixa da frente do card, em linguagem simples (ex.: "Site para Advocacia"). */
+  banner: string;
   /** Frase curta exibida no card. */
   summary: string;
   /** Resultado concreto entregue; aparece no card e no topo do estudo de caso. */
@@ -27,6 +30,7 @@ export interface ProjectContent {
   problem: string;
   audience: string;
   highlights: string[];
+  /** Detalhes técnicos, exibidos recolhidos no fim do estudo de caso. */
   architecture: ArchitectureLayer[];
   decisions: Decision[];
 }

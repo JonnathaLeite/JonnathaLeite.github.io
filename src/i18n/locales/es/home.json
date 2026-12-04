@@ -1,67 +1,59 @@
 {
   "hero": {
-    "eyebrow": "Estudio de ingeniería de software",
+    "eyebrow": "Sitios, sistemas y programas a medida",
     "titleStart": "Software que resuelve",
     "titleHighlight": "el problema real",
     "titleEnd": "de tu negocio.",
-    "subtitle": "Diseño, desarrollo y pongo en marcha sistemas de gestión, aplicaciones de escritorio, sitios web y automatizaciones, con arquitectura limpia, pruebas automatizadas y entrega continua.",
-    "stats": {
-      "projects": "proyectos en la vitrina",
-      "categories": "áreas de trabajo",
-      "technologies": "tecnologías en uso"
-    }
+    "subtitle": "Creo sitios web, sistemas de gestión y programas de computadora pensados para el día a día de tu negocio, desde el primer boceto hasta que está en línea y funcionando."
   },
   "expertise": {
-    "eyebrow": "Especialidades",
-    "title": "De la regla de negocio al deploy.",
-    "subtitle": "Cada entrega cubre el ciclo completo: entender el proceso, modelar los datos, construir la interfaz y garantizar que todo siga funcionando.",
+    "eyebrow": "Servicios",
+    "title": "Lo que puedo hacer por tu negocio.",
+    "subtitle": "Tú explicas cómo funciona tu negocio; yo lo convierto en una herramienta fácil de usar, que ahorra tiempo y evita errores.",
     "items": {
       "management": {
         "title": "Sistemas de gestión",
-        "text": "Registros, perfiles de acceso, inventario, finanzas, alertas e informes en PDF y Excel, con reglas de negocio probadas y documentadas."
+        "text": "Clientes, inventario, ventas, finanzas e informes en un solo lugar, con acceso separado para cada persona del equipo."
       },
       "offline": {
-        "title": "Offline-first y escritorio",
-        "text": "Programas que funcionan sin internet, con instalador de un solo archivo, respaldo automático y actualización remota."
+        "title": "Programas que funcionan sin internet",
+        "text": "Instalados en la computadora, ideales para fincas y lugares con mala conexión, con copia de seguridad automática."
       },
       "web": {
-        "title": "Sitios de alto rendimiento",
-        "text": "Páginas livianas, accesibles y optimizadas para buscadores, con contenido editable y listas para cualquier hosting."
+        "title": "Sitios profesionales",
+        "text": "Sitios rápidos, que se ven bien en el celular y fáciles de encontrar en Google, con contenido que tú mismo puedes actualizar."
       },
       "automation": {
-        "title": "Automatización y publicación",
-        "text": "Generadores de contenido, medios producidos por código y pipelines de CI/CD que eliminan trabajo manual."
+        "title": "Automatización de tareas",
+        "text": "Lo que hoy se hace a mano y se repite todos los días puede convertirse en un proceso automático."
       },
       "quality": {
-        "title": "Calidad por defecto",
-        "text": "Pruebas unitarias y de punta a punta, lint y verificación de tipos en cada cambio."
-      },
-      "stack": {
-        "title": "Stack principal"
+        "title": "Entrega con garantía",
+        "text": "Todo se prueba antes de ponerse en línea, y el soporte continúa después de la entrega."
       }
     }
   },
   "about": {
-    "eyebrow": "Sobre mí y filosofía de ingeniería",
-    "title": "Tecnología al servicio de la operación, no al revés.",
+    "eyebrow": "Sobre mí",
+    "title": "Tecnología que facilita tu día, no que lo complica.",
     "bio": "Soy {{owner}}, al frente de {{brand}}. Desarrollo software a medida para negocios que necesitan herramientas confiables en el día a día, desde la finca sin internet hasta el estudio que publica contenido cada semana.",
-    "principlesTitle": "Principios",
+    "principlesTitle": "Cómo trabajo",
     "principles": {
       "problem": {
-        "title": "El problema antes que la herramienta",
-        "text": "La stack se elige después de entender quién la usa, dónde y qué no puede fallar."
+        "title": "Primero entiendo tu negocio",
+        "text": "Antes de cualquier pantalla, converso para entender quién lo va a usar, dónde y qué no puede fallar."
       },
       "data": {
-        "title": "Los datos del cliente primero",
-        "text": "Respaldos automáticos, privacidad por defecto y ningún rastreador innecesario."
+        "title": "Tus datos protegidos",
+        "text": "Copias de seguridad automáticas y respeto por la privacidad de tus clientes."
       },
       "tests": {
         "title": "Probado antes de entregar",
-        "text": "Flujos críticos cubiertos por pruebas automatizadas y verificados en cada cambio."
+        "text": "Cada parte importante se revisa antes de ponerse en línea y en cada cambio."
       },
       "simple": {
-        "title": "Simple de mantener",
-        "text": "Código organizado, documentado y fácil de evolucionar, sin dependencias que no se justifican."
+        "title": "Fácil de usar y de mantener",
+        "text": "Pantallas claras para quien las usa y un sistema organizado que crece junto con tu negocio."
       }
     }
   },
