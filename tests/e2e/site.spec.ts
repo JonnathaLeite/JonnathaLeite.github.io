@@ -86,14 +86,21 @@ test.describe('vitrine de projetos', () => {
     await expect(page).toHaveURL(/\/#projetos$/);
   });
 
-  test('botão "Quero um projeto parecido" abre canal externo com segurança', async ({ page }) => {
+  test('botão "Quero um projeto parecido" abre canal externo com a mensagem do projeto', async ({
+    page,
+  }) => {
     await page.goto('/projetos/recopa');
     const cta = page.getByRole('link', { name: /Quero um projeto parecido/ }).first();
-    await expect(cta).toHaveAttribute('target', '_blank');
-    await expect(cta).toHaveAttribute('rel', 'noopener noreferrer');
     const channel = await cta.getAttribute('data-channel');
-    if (channel === 'whatsapp') {
-      await expect(cta).toHaveAttribute('href', /wa\.me\/\d+\?text=.*Recopa/);
+    if (channel === 'email') {
+      await expect(cta).toHaveAttribute('href', /^mailto:[^?]+\?subject=.*Recopa.*&body=/);
+      await expect(cta).not.toHaveAttribute('target', '_blank');
+    } else {
+      await expect(cta).toHaveAttribute('target', '_blank');
+      await expect(cta).toHaveAttribute('rel', 'noopener noreferrer');
+      if (channel === 'whatsapp') {
+        await expect(cta).toHaveAttribute('href', /wa\.me\/\d+\?text=.*Recopa/);
+      }
     }
   });
 

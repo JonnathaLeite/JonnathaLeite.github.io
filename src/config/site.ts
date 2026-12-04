@@ -30,7 +30,7 @@ export const site: SiteConfig = {
   shortName: 'JL',
   url: 'https://jonnathaleite.github.io',
   basePath: '/',
-  email: '',
+  email: 'leite.jonnatha@gmail.com',
   whatsapp: '',
   github: 'https://github.com/JonnathaLeite',
   linkedin: '',
