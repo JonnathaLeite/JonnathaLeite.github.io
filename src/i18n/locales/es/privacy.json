@@ -1,0 +1,64 @@
+{
+  "eyebrow": "LGPD",
+  "title": "Política de Privacidad",
+  "intro": "Esta política explica cómo el sitio de {{brand}} trata los datos personales, de acuerdo con la Ley General de Protección de Datos de Brasil (LGPD, Ley n.º 13.709/2018).",
+  "updated": "Última actualización: {{date}}",
+  "summaryTitle": "En resumen",
+  "summary": [
+    "No usamos cookies de seguimiento, herramientas de análisis ni publicidad.",
+    "No hay formularios ni registros: el sitio no recopila datos personales directamente.",
+    "Tu navegador solo guarda tus preferencias de tema y de idioma."
+  ],
+  "sections": [
+    {
+      "title": "1. Responsable",
+      "body": [
+        "El responsable del tratamiento es {{owner}}, al frente de {{brand}}. Para cualquier asunto de privacidad, usa los canales de contacto indicados en el pie de este sitio."
+      ]
+    },
+    {
+      "title": "2. Datos recopilados",
+      "body": [
+        "El sitio es estático y no tiene formularios, área de inicio de sesión, comentarios, cookies de seguimiento, píxeles publicitarios ni herramientas de análisis de audiencia.",
+        "Fuentes, imágenes y scripts se sirven desde el propio sitio, sin solicitudes a servicios de terceros durante la navegación."
+      ]
+    },
+    {
+      "title": "3. Almacenamiento local en el navegador",
+      "body": [
+        "Para recordar tus elecciones, el sitio guarda en el almacenamiento local (localStorage) de tu navegador solo la preferencia de tema (claro u oscuro) y de idioma.",
+        "Esta información no es una cookie, no te identifica, no se envía a ningún servidor y puede borrarse en cualquier momento limpiando los datos del sitio en el navegador. Por eso no mostramos un banner de consentimiento de cookies."
+      ]
+    },
+    {
+      "title": "4. Alojamiento",
+      "body": [
+        "El sitio está alojado en GitHub Pages, servicio de GitHub, Inc. Como cualquier servidor web, el proveedor puede registrar datos técnicos de acceso, como la dirección IP y la fecha y hora de la solicitud, con fines de seguridad y operación, según la política de privacidad del propio GitHub."
+      ],
+      "link": {
+        "label": "Declaración de privacidad de GitHub",
+        "href": "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement"
+      }
+    },
+    {
+      "title": "5. Contacto y enlaces externos",
+      "body": [
+        "Los botones de WhatsApp, correo, GitHub y LinkedIn solo abren esos servicios cuando haces clic en ellos. A partir de ahí, rige la política de privacidad de cada servicio.",
+        "Si te pones en contacto, los datos que tú mismo envíes (como nombre, teléfono, correo y mensaje) se usarán solo para responder y, si corresponde, preparar una propuesta, con base en el art. 7, inciso V, de la LGPD. Estos datos no se venden ni se comparten con terceros."
+      ]
+    },
+    {
+      "title": "6. Tus derechos",
+      "body": [
+        "Según el art. 18 de la LGPD, puedes solicitar la confirmación del tratamiento, el acceso, la corrección, la anonimización, la portabilidad o la eliminación de tus datos, además de información sobre el uso compartido y la revocación del consentimiento. Solo usa uno de los canales de contacto del pie de página.",
+        "También puedes presentar un reclamo ante la Autoridad Nacional de Protección de Datos de Brasil (ANPD)."
+      ]
+    },
+    {
+      "title": "7. Cambios en esta política",
+      "body": [
+        "Esta política puede actualizarse para reflejar cambios en el sitio. La fecha de la última actualización aparece al inicio de esta página."
+      ]
+    }
+  ]
+}

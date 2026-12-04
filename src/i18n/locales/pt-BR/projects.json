@@ -1,0 +1,63 @@
+{
+  "section": {
+    "eyebrow": "Projetos",
+    "title": "Trabalho entregue, código de verdade.",
+    "subtitle": "Sistemas e sites em produção, em validação ou em construção. Cada um com o problema que resolve e as decisões por trás."
+  },
+  "filters": {
+    "label": "Filtrar por categoria",
+    "all": "Todos",
+    "searchLabel": "Buscar projetos",
+    "searchPlaceholder": "Buscar por nome ou tecnologia",
+    "clear": "Limpar busca",
+    "results_one": "{{count}} projeto",
+    "results_other": "{{count}} projetos",
+    "empty": "Nenhum projeto encontrado para essa busca.",
+    "reset": "Ver todos os projetos"
+  },
+  "categories": {
+    "ai-automation": "IA & Automações",
+    "saas": "Sistemas SaaS",
+    "desktop": "Sistemas Desktop",
+    "mobile": "Aplicativos Mobile",
+    "web": "Web"
+  },
+  "status": {
+    "production": "Em Produção",
+    "mvp": "MVP",
+    "development": "Em Desenvolvimento"
+  },
+  "card": {
+    "viewCase": "Ver estudo de caso",
+    "coverAlt": "Capa do projeto {{title}}"
+  },
+  "case": {
+    "back": "Todos os projetos",
+    "year": "Ano",
+    "category": "Categoria",
+    "status": "Status",
+    "overview": "Visão geral",
+    "problem": "Problema de negócio",
+    "audience": "Público-alvo",
+    "highlights": "Destaques",
+    "architecture": "Arquitetura",
+    "decisions": "Decisões de engenharia",
+    "stack": "Stack utilizada",
+    "gallery": "Telas",
+    "galleryPending": "As telas deste projeto serão publicadas em breve.",
+    "demo": "Demonstração",
+    "openImage": "Ampliar imagem",
+    "closeImage": "Fechar imagem",
+    "actions": "Ações",
+    "viewDemo": "Ver demo",
+    "repo": "Repositório no GitHub",
+    "privateRepo": "Código-fonte privado",
+    "similar": "Quero um projeto parecido",
+    "similarMessage": "Olá! Vi o projeto \"{{project}}\" no site da {{brand}} e quero um projeto parecido.",
+    "similarSubject": "Projeto parecido com {{project}}",
+    "previous": "Projeto anterior",
+    "next": "Próximo projeto",
+    "notFoundTitle": "Projeto não encontrado",
+    "notFoundText": "Este projeto não existe ou foi removido da vitrine."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "eyebrow": "Estudio de ingeniería de software",
+    "titleStart": "Software que resuelve",
+    "titleHighlight": "el problema real",
+    "titleEnd": "de tu negocio.",
+    "subtitle": "Diseño, desarrollo y pongo en marcha sistemas de gestión, aplicaciones de escritorio, sitios web y automatizaciones, con arquitectura limpia, pruebas automatizadas y entrega continua.",
+    "stats": {
+      "projects": "proyectos en la vitrina",
+      "categories": "áreas de trabajo",
+      "technologies": "tecnologías en uso"
+    }
+  },
+  "expertise": {
+    "eyebrow": "Especialidades",
+    "title": "De la regla de negocio al deploy.",
+    "subtitle": "Cada entrega cubre el ciclo completo: entender el proceso, modelar los datos, construir la interfaz y garantizar que todo siga funcionando.",
+    "items": {
+      "management": {
+        "title": "Sistemas de gestión",
+        "text": "Registros, perfiles de acceso, inventario, finanzas, alertas e informes en PDF y Excel, con reglas de negocio probadas y documentadas."
+      },
+      "offline": {
+        "title": "Offline-first y escritorio",
+        "text": "Programas que funcionan sin internet, con instalador de un solo archivo, respaldo automático y actualización remota."
+      },
+      "web": {
+        "title": "Sitios de alto rendimiento",
+        "text": "Páginas livianas, accesibles y optimizadas para buscadores, con contenido editable y listas para cualquier hosting."
+      },
+      "automation": {
+        "title": "Automatización y publicación",
+        "text": "Generadores de contenido, medios producidos por código y pipelines de CI/CD que eliminan trabajo manual."
+      },
+      "quality": {
+        "title": "Calidad por defecto",
+        "text": "Pruebas unitarias y de punta a punta, lint y verificación de tipos en cada cambio."
+      },
+      "stack": {
+        "title": "Stack principal"
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "Sobre mí y filosofía de ingeniería",
+    "title": "Tecnología al servicio de la operación, no al revés.",
+    "bio": "Soy {{owner}}, al frente de {{brand}}. Desarrollo software a medida para negocios que necesitan herramientas confiables en el día a día, desde la finca sin internet hasta el estudio que publica contenido cada semana.",
+    "principlesTitle": "Principios",
+    "principles": {
+      "problem": {
+        "title": "El problema antes que la herramienta",
+        "text": "La stack se elige después de entender quién la usa, dónde y qué no puede fallar."
+      },
+      "data": {
+        "title": "Los datos del cliente primero",
+        "text": "Respaldos automáticos, privacidad por defecto y ningún rastreador innecesario."
+      },
+      "tests": {
+        "title": "Probado antes de entregar",
+        "text": "Flujos críticos cubiertos por pruebas automatizadas y verificados en cada cambio."
+      },
+      "simple": {
+        "title": "Simple de mantener",
+        "text": "Código organizado, documentado y fácil de evolucionar, sin dependencias que no se justifican."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "¿Tienes un proceso que merece un software mejor?",
+    "text": "Cuéntame el desafío. La conversación empieza entendiendo tu negocio, sin compromiso."
+  }
+}

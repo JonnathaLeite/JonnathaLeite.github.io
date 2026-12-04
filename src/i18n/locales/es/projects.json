@@ -1,0 +1,63 @@
+{
+  "section": {
+    "eyebrow": "Proyectos",
+    "title": "Trabajo entregado, código real.",
+    "subtitle": "Sistemas y sitios en producción, en validación o en construcción. Cada uno con el problema que resuelve y las decisiones detrás."
+  },
+  "filters": {
+    "label": "Filtrar por categoría",
+    "all": "Todos",
+    "searchLabel": "Buscar proyectos",
+    "searchPlaceholder": "Buscar por nombre o tecnología",
+    "clear": "Limpiar búsqueda",
+    "results_one": "{{count}} proyecto",
+    "results_other": "{{count}} proyectos",
+    "empty": "Ningún proyecto coincide con esta búsqueda.",
+    "reset": "Ver todos los proyectos"
+  },
+  "categories": {
+    "ai-automation": "IA y Automatizaciones",
+    "saas": "Sistemas SaaS",
+    "desktop": "Sistemas de Escritorio",
+    "mobile": "Aplicaciones Móviles",
+    "web": "Web"
+  },
+  "status": {
+    "production": "En Producción",
+    "mvp": "MVP",
+    "development": "En Desarrollo"
+  },
+  "card": {
+    "viewCase": "Ver caso de estudio",
+    "coverAlt": "Portada del proyecto {{title}}"
+  },
+  "case": {
+    "back": "Todos los proyectos",
+    "year": "Año",
+    "category": "Categoría",
+    "status": "Estado",
+    "overview": "Visión general",
+    "problem": "Problema de negocio",
+    "audience": "Público objetivo",
+    "highlights": "Destacados",
+    "architecture": "Arquitectura",
+    "decisions": "Decisiones de ingeniería",
+    "stack": "Stack utilizada",
+    "gallery": "Pantallas",
+    "galleryPending": "Las pantallas de este proyecto se publicarán pronto.",
+    "demo": "Demostración",
+    "openImage": "Ampliar imagen",
+    "closeImage": "Cerrar imagen",
+    "actions": "Acciones",
+    "viewDemo": "Ver demo",
+    "repo": "Repositorio en GitHub",
+    "privateRepo": "Código fuente privado",
+    "similar": "Quiero un proyecto parecido",
+    "similarMessage": "¡Hola! Vi el proyecto \"{{project}}\" en el sitio de {{brand}} y quiero uno parecido.",
+    "similarSubject": "Proyecto parecido a {{project}}",
+    "previous": "Proyecto anterior",
+    "next": "Próximo proyecto",
+    "notFoundTitle": "Proyecto no encontrado",
+    "notFoundText": "Este proyecto no existe o fue retirado de la vitrina."
+  }
+}
