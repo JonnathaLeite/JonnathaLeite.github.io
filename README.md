@@ -1,6 +1,6 @@
-# JL Tecnologia · site oficial
+# JL Inovações Tecnológicas · site oficial
 
-Vitrine dos projetos da JL Tecnologia: home, estudos de caso e política de privacidade, em português, inglês e espanhol.
+Vitrine dos projetos da JL Inovações Tecnológicas: home, estudos de caso e política de privacidade, em português, inglês e espanhol.
 
 **Stack:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Motion, i18next, Lucide React.
 **Qualidade:** Vitest + Testing Library, Playwright, ESLint, Prettier.
