@@ -1,0 +1,108 @@
+# JL Tecnologia · site oficial
+
+Vitrine dos projetos da JL Tecnologia: home, estudos de caso e política de privacidade, em português, inglês e espanhol.
+
+**Stack:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Motion, i18next, Lucide React.
+**Qualidade:** Vitest + Testing Library, Playwright, ESLint, Prettier.
+**Publicação:** GitHub Pages via GitHub Actions.
+
+## Rodando localmente
+
+Pré-requisito: Node.js 22 ou mais novo.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+```
+
+| Comando             | O que faz                                                      |
+| ------------------- | -------------------------------------------------------------- |
+| `npm run dev`       | servidor de desenvolvimento                                    |
+| `npm run build`     | verifica tipos, gera `dist/` e pré-renderiza as páginas        |
+| `npm run preview`   | serve o `dist/` gerado                                         |
+| `npm run typecheck` | `tsc --noEmit`                                                 |
+| `npm run lint`      | ESLint sem tolerância a avisos                                 |
+| `npm run format`    | Prettier                                                       |
+| `npm test`          | testes unitários e de componentes (Vitest)                     |
+| `npm run test:e2e`  | testes ponta a ponta no build (Playwright; rode o build antes) |
+| `npm run check`     | tudo acima, na ordem do CI                                     |
+
+Na primeira execução dos testes ponta a ponta: `npx playwright install chromium`.
+
+## Arquitetura
+
+```
+src/
+  config/site.ts           marca, responsável, URL, e-mail, WhatsApp, GitHub, LinkedIn
+  data/projects/           catálogo: um arquivo por projeto + index.ts (ordem e consultas)
+  i18n/locales/<idioma>/   common, home, projects, privacy (pt-BR, en, es)
+  components/layout/       cabeçalho, rodapé, seletor de idioma e de tema
+  components/ui/           botões, selos de status, tags, links externos, animação de entrada
+  components/projects/     card, capa, filtros, galeria e vídeo
+  sections/home/           Hero, Projetos, Especialidades, Sobre, Contato
+  pages/                   Home, CaseStudy (/projetos/:slug), Privacy (/privacidade), NotFound
+  hooks/                   idioma atual, tema, meta tags
+  lib/                     contato (WhatsApp/e-mail), SEO, tema, stack
+scripts/prerender.ts       HTML por rota com meta tags, 404.html, sitemap.xml e robots.txt
+tests/unit/                dados, traduções, contato, componentes
+tests/e2e/                 idioma, tema, filtros, estudo de caso, links, privacidade e SEO
+```
+
+Decisões principais:
+
+- **Orientado a dados.** Seções, filtros, contadores e o sitemap são derivados de `src/data/projects`. Uma categoria só aparece no filtro quando existe projeto nela.
+- **Textos fora do código.** Todo texto da interface fica em `src/i18n/locales`. Os testes garantem que os três idiomas têm as mesmas chaves e nenhum texto vazio. O idioma é detectado pelo navegador, guardado no `localStorage` e trocado sem recarregar a página.
+- **SEO em site estático.** Depois do `vite build`, `scripts/prerender.ts` grava `projetos/<slug>.html` e `privacidade.html` com título, descrição, Open Graph e Twitter Cards próprios, porque WhatsApp e LinkedIn não executam JavaScript. Como o GitHub Pages serve `/projetos/rebanho` a partir de `projetos/rebanho.html`, recarregar uma página interna não dá 404. Rotas desconhecidas caem no `404.html`, que carrega o app e mostra a página de não encontrado.
+- **Privacidade.** Não há cookies, analytics nem requisições a terceiros: fontes e imagens são servidas pelo próprio site. O `localStorage` guarda apenas `theme` e `lang`. Um teste ponta a ponta verifica isso.
+- **Contato.** Os botões usam o melhor canal configurado em `site.ts`: WhatsApp com mensagem preenchida, depois e-mail, depois GitHub. Canais vazios não aparecem.
+- **Desempenho.** Páginas internas e recursos de animação carregam sob demanda, e as dependências ficam em chunks separados para cache. As animações respeitam `prefers-reduced-motion`.
+
+## Configuração da marca
+
+Edite `src/config/site.ts`. Cada campo ocupa uma linha:
+
+```ts
+email: 'contato@seudominio.com.br',
+whatsapp: '5569999999999',   // só dígitos, com DDI e DDD
+linkedin: 'https://www.linkedin.com/in/seu-perfil',
+available: true,             // selo "Disponível para novos projetos"
+```
+
+Slogan, bio e demais textos ficam em `src/i18n/locales/<idioma>/common.json` e `home.json`.
+
+## Adicionar um projeto (menos de 2 minutos)
+
+1. Copie um arquivo existente, por exemplo `src/data/projects/recopa.ts`, para `src/data/projects/<slug>.ts`.
+2. Ajuste os campos:
+   - `slug`: endereço da página (`/projetos/<slug>`), em minúsculas e com hífens.
+   - `category`: `ai-automation` | `saas` | `desktop` | `mobile` | `web`.
+   - `status`: `production` (Em Produção) | `mvp` | `development` (Em Desenvolvimento).
+   - `year`, `accent` (cor da capa gerada quando não há imagem) e `stack`.
+   - `links.demo` e `links.repo`: deixe `repo` de fora se o código for privado.
+   - `media.cover` e `media.gallery`: imagens em `public/images/projects/<slug>/`, com `variant: 'desktop' | 'mobile'` e texto alternativo nos três idiomas. `media.video` aceita uma URL de incorporação ou um `.mp4` em `public/`.
+   - `content['pt-BR' | 'en' | 'es']`: título, resumo, impacto, visão geral, problema, público, destaques, camadas de arquitetura e decisões.
+3. Registre o projeto em `src/data/projects/index.ts`:
+
+   ```ts
+   import meuProjeto from './meu-projeto';
+   export const projects: Project[] = [meuProjeto, rebanho, recopa, fernandesSa];
+   ```
+
+4. Rode `npm test`. Os testes acusam tradução faltando, status inválido, slug repetido ou imagem inexistente.
+
+A página do estudo de caso, o card, o filtro, os contadores da home, o `sitemap.xml` e as meta tags de compartilhamento são gerados automaticamente.
+
+## Publicação no GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` roda tipos, lint, formatação, testes, build e testes ponta a ponta. A cada push na `main`, ele publica o `dist/`.
+
+1. No repositório, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
+2. Ajuste `url` e `basePath` em `src/config/site.ts` conforme o endereço de publicação:
+
+   | Repositório                       | `url`                             | `basePath` |
+   | --------------------------------- | --------------------------------- | ---------- |
+   | `JonnathaLeite.github.io`         | `https://jonnathaleite.github.io` | `/`        |
+   | qualquer outro nome (ex.: `site`) | `https://jonnathaleite.github.io` | `/site/`   |
+   | domínio próprio                   | `https://seudominio.com.br`       | `/`        |
+
+   Com domínio próprio, crie também `public/CNAME` contendo o domínio.
