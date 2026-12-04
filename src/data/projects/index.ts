@@ -35,7 +35,7 @@ export function filterProjects(
     if (!term) return true;
     const content = project.content[locale];
     const haystack = normalize(
-      [content.title, content.summary, content.impact, ...project.stack].join(' '),
+      [content.title, content.banner, content.summary, content.impact, ...project.stack].join(' '),
     );
     return term.split(/\s+/).every((word) => haystack.includes(word));
   });

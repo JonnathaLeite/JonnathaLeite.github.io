@@ -37,12 +37,12 @@ src/
   data/projects/           catálogo: um arquivo por projeto + index.ts (ordem e consultas)
   i18n/locales/<idioma>/   common, home, projects, privacy (pt-BR, en, es)
   components/layout/       cabeçalho, rodapé, seletor de idioma e de tema
-  components/ui/           botões, selos de status, tags, links externos, animação de entrada
-  components/projects/     card, capa, filtros, galeria e vídeo
+  components/ui/           botões, selos de status, tags, links externos, animação de entrada, grade interativa
+  components/projects/     card que vira (faixa na frente, tela no verso), capa, filtros, galeria e vídeo
   sections/home/           Hero, Projetos, Especialidades, Sobre, Contato
   pages/                   Home, CaseStudy (/projetos/:slug), Privacy (/privacidade), NotFound
   hooks/                   idioma atual, tema, meta tags
-  lib/                     contato (WhatsApp/e-mail), SEO, tema, stack
+  lib/                     contato (WhatsApp/e-mail), SEO, tema
 scripts/prerender.ts       HTML por rota com meta tags, 404.html, sitemap.xml e robots.txt
 tests/unit/                dados, traduções, contato, componentes
 tests/e2e/                 idioma, tema, filtros, estudo de caso, links, privacidade e SEO
@@ -55,6 +55,7 @@ Decisões principais:
 - **SEO em site estático.** Depois do `vite build`, `scripts/prerender.ts` grava `projetos/<slug>.html` e `privacidade.html` com título, descrição, Open Graph e Twitter Cards próprios, porque WhatsApp e LinkedIn não executam JavaScript. Como o GitHub Pages serve `/projetos/rebanho` a partir de `projetos/rebanho.html`, recarregar uma página interna não dá 404. Rotas desconhecidas caem no `404.html`, que carrega o app e mostra a página de não encontrado.
 - **Privacidade.** Não há cookies, analytics nem requisições a terceiros: fontes e imagens são servidas pelo próprio site. O `localStorage` guarda apenas `theme` e `lang`. Um teste ponta a ponta verifica isso.
 - **Contato.** Os botões usam o melhor canal configurado em `site.ts`: WhatsApp com mensagem preenchida, depois e-mail, depois GitHub. Canais vazios não aparecem.
+- **Linguagem simples.** Os textos visíveis são escritos para o público leigo. Tecnologias, estrutura e repositório ficam recolhidos em "Detalhes técnicos" no fim de cada projeto.
 - **Desempenho.** Páginas internas e recursos de animação carregam sob demanda, e as dependências ficam em chunks separados para cache. As animações respeitam `prefers-reduced-motion`.
 
 ## Configuração da marca
@@ -80,7 +81,7 @@ Slogan, bio e demais textos ficam em `src/i18n/locales/<idioma>/common.json` e `
    - `year`, `accent` (cor da capa gerada quando não há imagem) e `stack`.
    - `links.demo` e `links.repo`: deixe `repo` de fora se o código for privado.
    - `media.cover` e `media.gallery`: imagens em `public/images/projects/<slug>/`, com `variant: 'desktop' | 'mobile'` e texto alternativo nos três idiomas. `media.video` aceita uma URL de incorporação ou um `.mp4` em `public/`.
-   - `content['pt-BR' | 'en' | 'es']`: título, resumo, impacto, visão geral, problema, público, destaques, camadas de arquitetura e decisões.
+   - `content['pt-BR' | 'en' | 'es']`: título (nome do cliente), `banner` (faixa da frente do card, em linguagem simples, ex.: "Site para Advocacia"), resumo, impacto, visão geral, problema, público e destaques, tudo escrito para quem não é da área. `architecture` e `decisions` aparecem recolhidos em "Detalhes técnicos".
 3. Registre o projeto em `src/data/projects/index.ts`:
 
    ```ts

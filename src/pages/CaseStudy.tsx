@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Lock } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
@@ -40,6 +40,15 @@ export default function CaseStudy() {
   return <CaseStudyContent slug={slug} />;
 }
 
+function TechBlock({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section>
+      <h3 className="text-subtle font-mono text-xs tracking-widest uppercase">{title}</h3>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
 function CaseStudyContent({ slug }: { slug: string }) {
   const { t } = useTranslation('projects');
   const locale = useLocale();
@@ -77,7 +86,8 @@ function CaseStudyContent({ slug }: { slug: string }) {
         <header className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <Reveal>
             <StatusBadge status={project.status} />
-            <h1 className="mt-5 text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
+            <p className="text-accent mt-6 text-sm font-medium">{content.banner}</p>
+            <h1 className="mt-2 text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
               {content.title}
             </h1>
             <p className="text-muted mt-5 max-w-2xl text-lg text-pretty sm:text-xl">
@@ -123,17 +133,6 @@ function CaseStudyContent({ slug }: { slug: string }) {
               <ArrowUpRight size={16} aria-hidden />
             </ExternalLink>
           )}
-          {project.links.repo ? (
-            <ExternalLink href={project.links.repo} className={buttonClasses('secondary')}>
-              <GitHubIcon size={16} />
-              {t('case.repo')}
-            </ExternalLink>
-          ) : (
-            <span className="text-subtle inline-flex items-center gap-2 px-2 text-sm">
-              <Lock size={14} aria-hidden />
-              {t('case.privateRepo')}
-            </span>
-          )}
         </div>
 
         <Reveal className="border-line mt-14 aspect-[16/9] overflow-hidden rounded-2xl border sm:aspect-[16/8]">
@@ -173,44 +172,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
             </ul>
           </Block>
 
-          <Block index={n(5)} title={t('case.architecture')}>
-            <ol className="before:bg-line relative space-y-3 before:absolute before:top-4 before:bottom-4 before:left-[19px] before:w-px">
-              {content.architecture.map((layer, layerIndex) => (
-                <li key={layer.name} className="relative flex gap-4">
-                  <span className="border-line bg-bg text-accent z-10 grid size-10 shrink-0 place-items-center rounded-full border font-mono text-xs">
-                    {layerIndex + 1}
-                  </span>
-                  <div className="border-line bg-surface flex-1 rounded-xl border p-4">
-                    <h3 className="font-semibold tracking-tight">{layer.name}</h3>
-                    <p className="text-muted mt-1 text-sm leading-relaxed">{layer.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Block>
-
-          <Block index={n(6)} title={t('case.decisions')}>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {content.decisions.map((decision) => (
-                <li key={decision.title} className="border-line bg-surface rounded-xl border p-5">
-                  <h3 className="font-semibold tracking-tight">{decision.title}</h3>
-                  <p className="text-muted mt-2 text-sm leading-relaxed">{decision.rationale}</p>
-                </li>
-              ))}
-            </ul>
-          </Block>
-
-          <Block index={n(7)} title={t('case.stack')}>
-            <ul className="flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <li key={tech}>
-                  <Tag className="px-2.5 py-1 text-xs">{tech}</Tag>
-                </li>
-              ))}
-            </ul>
-          </Block>
-
-          <Block index={n(8)} title={t('case.gallery')}>
+          <Block index={n(5)} title={t('case.gallery')}>
             {project.media.gallery.length > 0 ? (
               <Gallery images={project.media.gallery} locale={locale} />
             ) : (
@@ -221,11 +183,91 @@ function CaseStudyContent({ slug }: { slug: string }) {
           </Block>
 
           {project.media.video && (
-            <Block index={n(9)} title={t('case.demo')}>
+            <Block index={n(6)} title={t('case.demo')}>
               <VideoEmbed src={project.media.video} title={content.title} />
             </Block>
           )}
         </div>
+
+        <Reveal>
+          <details
+            className="group/tech border-line bg-surface/60 mt-4 rounded-2xl border"
+            data-testid="tech-details"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
+              <span>
+                <span className="block font-semibold tracking-tight">{t('case.technical')}</span>
+                <span className="text-muted mt-1 block text-sm">{t('case.technicalHint')}</span>
+              </span>
+              <ChevronDown
+                size={18}
+                aria-hidden
+                className="text-muted shrink-0 transition-transform group-open/tech:rotate-180"
+              />
+            </summary>
+            <div className="border-line space-y-10 border-t p-6">
+              <TechBlock title={t('case.architecture')}>
+                <ol className="before:bg-line relative space-y-3 before:absolute before:top-4 before:bottom-4 before:left-[19px] before:w-px">
+                  {content.architecture.map((layer, layerIndex) => (
+                    <li key={layer.name} className="relative flex gap-4">
+                      <span className="border-line bg-bg text-accent z-10 grid size-10 shrink-0 place-items-center rounded-full border font-mono text-xs">
+                        {layerIndex + 1}
+                      </span>
+                      <div className="border-line bg-surface flex-1 rounded-xl border p-4">
+                        <h4 className="font-semibold tracking-tight">{layer.name}</h4>
+                        <p className="text-muted mt-1 text-sm leading-relaxed">
+                          {layer.description}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </TechBlock>
+
+              <TechBlock title={t('case.decisions')}>
+                <ul className="grid gap-4 sm:grid-cols-2">
+                  {content.decisions.map((decision) => (
+                    <li
+                      key={decision.title}
+                      className="border-line bg-surface rounded-xl border p-5"
+                    >
+                      <h4 className="font-semibold tracking-tight">{decision.title}</h4>
+                      <p className="text-muted mt-2 text-sm leading-relaxed">
+                        {decision.rationale}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </TechBlock>
+
+              <TechBlock title={t('case.stack')}>
+                <ul className="flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <li key={tech}>
+                      <Tag className="px-2.5 py-1 text-xs">{tech}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </TechBlock>
+              <div className="flex flex-wrap items-center gap-3">
+                {project.links.repo ? (
+                  <ExternalLink
+                    href={project.links.repo}
+                    className={buttonClasses('secondary', 'sm')}
+                  >
+                    <GitHubIcon size={16} />
+                    {t('case.repo')}
+                  </ExternalLink>
+                ) : (
+                  <span className="text-subtle inline-flex items-center gap-2 text-sm">
+                    <Lock size={14} aria-hidden />
+                    {t('case.privateRepo')}
+                  </span>
+                )}
+              </div>
+            </div>
+          </details>
+        </Reveal>
 
         <Reveal>
           <div className="border-line bg-surface mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border p-8 sm:flex-row sm:items-center">

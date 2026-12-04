@@ -7,7 +7,7 @@
     "label": "Navegación principal",
     "home": "Inicio",
     "projects": "Proyectos",
-    "expertise": "Especialidades",
+    "expertise": "Servicios",
     "about": "Sobre mí",
     "contact": "Contacto"
   },
@@ -22,7 +22,11 @@
   },
   "language": {
     "label": "Idioma",
-    "names": { "pt-BR": "Português", "en": "English", "es": "Español" }
+    "names": {
+      "pt-BR": "Português",
+      "en": "English",
+      "es": "Español"
+    }
   },
   "availability": {
     "available": "Disponible para nuevos proyectos",

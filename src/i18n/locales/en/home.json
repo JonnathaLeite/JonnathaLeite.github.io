@@ -1,67 +1,59 @@
 {
   "hero": {
-    "eyebrow": "Software engineering studio",
+    "eyebrow": "Custom websites, systems and software",
     "titleStart": "Software that solves",
     "titleHighlight": "the real problem",
     "titleEnd": "of your business.",
-    "subtitle": "I design, build and ship management systems, desktop applications, websites and automations, with clean architecture, automated tests and continuous delivery.",
-    "stats": {
-      "projects": "projects showcased",
-      "categories": "practice areas",
-      "technologies": "technologies in use"
-    }
+    "subtitle": "I build websites, management systems and desktop software designed around how your business works, from the first sketch until it is live and running."
   },
   "expertise": {
-    "eyebrow": "Expertise",
-    "title": "From business rules to deploy.",
-    "subtitle": "Every delivery covers the full cycle: understanding the process, modeling the data, building the interface and making sure it keeps working.",
+    "eyebrow": "Services",
+    "title": "What I can do for your business.",
+    "subtitle": "You explain how your business works; I turn it into an easy-to-use tool that saves time and prevents mistakes.",
     "items": {
       "management": {
         "title": "Management systems",
-        "text": "Records, access roles, inventory, finance, alerts and PDF and Excel reports, with tested and documented business rules."
+        "text": "Customers, inventory, sales, finance and reports in one place, with separate access for each team member."
       },
       "offline": {
-        "title": "Offline-first and desktop",
-        "text": "Programs that work without internet, with a single-file installer, automatic backups and remote updates."
+        "title": "Software that works offline",
+        "text": "Installed on the computer, ideal for farms and places with poor connection, with automatic backups."
       },
       "web": {
-        "title": "High-performance websites",
-        "text": "Lightweight, accessible, search-optimized pages with editable content, ready for any hosting."
+        "title": "Professional websites",
+        "text": "Fast websites that look great on phones and are easy to find on Google, with content you can update yourself."
       },
       "automation": {
-        "title": "Automation and publishing",
-        "text": "Content generators, code-generated media and CI/CD pipelines that remove manual work."
+        "title": "Task automation",
+        "text": "Repetitive work that is done by hand every day can become an automatic process."
       },
       "quality": {
-        "title": "Quality by default",
-        "text": "Unit and end-to-end tests, linting and type checking running on every change."
-      },
-      "stack": {
-        "title": "Core stack"
+        "title": "Delivery you can trust",
+        "text": "Everything is tested before going live, and support continues after delivery."
       }
     }
   },
   "about": {
-    "eyebrow": "About & engineering philosophy",
-    "title": "Technology serving the operation, not the other way around.",
+    "eyebrow": "About",
+    "title": "Technology that makes your day easier, not harder.",
     "bio": "I'm {{owner}}, leading {{brand}}. I build custom software for businesses that need reliable everyday tools, from the farm without internet to the office that publishes content every week.",
-    "principlesTitle": "Principles",
+    "principlesTitle": "How I work",
     "principles": {
       "problem": {
-        "title": "Problem before tooling",
-        "text": "The stack is chosen after understanding who uses it, where, and what must not fail."
+        "title": "First, I understand your business",
+        "text": "Before any screen, I talk with you to understand who will use it, where, and what cannot go wrong."
       },
       "data": {
-        "title": "Client data comes first",
-        "text": "Automatic backups, privacy by default and no unnecessary trackers."
+        "title": "Your data protected",
+        "text": "Automatic backups and respect for your customers' privacy."
       },
       "tests": {
         "title": "Tested before delivery",
-        "text": "Critical flows covered by automated tests and checked on every change."
+        "text": "Every important part is checked before going live and after every change."
       },
       "simple": {
-        "title": "Simple to maintain",
-        "text": "Organized, documented code that is easy to evolve, without dependencies that don't pay off."
+        "title": "Easy to use and maintain",
+        "text": "Clear screens for users and an organized system that grows with your business."
       }
     }
   },

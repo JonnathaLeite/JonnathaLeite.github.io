@@ -65,24 +65,25 @@ export default defineProject({
   },
   content: {
     'pt-BR': {
-      title: 'Recopa · Petshop e Hospital Veterinário 24h',
+      title: 'Recopa',
+      banner: 'Site para PetShop e Hospital Veterinário',
       summary:
-        'Site do petshop e hospital veterinário 24 horas, com loja, planos de banho e pedidos pelo WhatsApp.',
+        'Site de um petshop e hospital veterinário 24 horas, com loja de produtos, planos de banho e pedidos pelo WhatsApp.',
       impact:
-        'Conteúdo editado por uma planilha do Google, sem painel nem servidor, e site que nunca fica em branco graças aos dados de reserva.',
+        'A própria equipe atualiza preços, banners e produtos em uma planilha do Google, sem precisar chamar um programador.',
       overview:
-        'Site estático da Recopa, em Ji-Paraná (RO), com três páginas: início, petshop e hospital. Reúne banners, planos de banho ilimitado, catálogo de produtos com carrinho, equipe veterinária e rotas até as unidades. Funciona em qualquer hospedagem comum, sem etapa de build.',
+        'Site da Recopa, em Ji-Paraná (RO), com três páginas: início, petshop e hospital. Mostra os banners de promoções, os planos de banho, a loja de produtos, a equipe veterinária e como chegar a cada unidade.',
       problem:
-        'O negócio precisava mostrar duas lojas e um hospital 24 horas, atualizar preços, banners e produtos sem depender de um desenvolvedor e transformar visitas em contatos pelo WhatsApp.',
+        'O negócio precisava apresentar duas lojas e um hospital que funciona 24 horas, mudar preços e promoções com facilidade e transformar as visitas ao site em conversas no WhatsApp.',
       audience:
-        'Tutores de cães e gatos da cidade que procuram atendimento veterinário, banho e tosa ou produtos para o dia a dia.',
+        'Donos de cães e gatos da cidade que procuram atendimento veterinário, banho e tosa ou produtos para o dia a dia.',
       highlights: [
-        'Dados vindos de uma planilha do Google, com cache no navegador e linhas desativadas pela coluna "Ativo".',
-        'Dados de reserva por seção: se a planilha falhar ou vier vazia, o site continua completo.',
-        'Loja com filtros, busca, ordenação e carrinho que envia o pedido ao WhatsApp da unidade escolhida.',
-        'Carrossel que lê a cor das bordas de cada banner para compor a faixa de fundo.',
-        '"Como chegar" com mapa e atalhos para Google Maps e Waze.',
-        '60 testes automatizados: links, ícones, acessibilidade básica, loja, carrinho e 8 larguras de tela de 360 a 1920 px.',
+        'Preços, banners e produtos atualizados por uma planilha simples.',
+        'Se a planilha tiver algum problema, o site continua no ar com as informações completas.',
+        'Loja com busca e carrinho que envia o pedido direto para o WhatsApp da unidade escolhida.',
+        'Botões "Como chegar" que abrem o Google Maps ou o Waze.',
+        'Funciona bem no celular, no tablet e no computador.',
+        'Testado automaticamente antes de cada publicação.',
       ],
       architecture: [
         {
@@ -125,24 +126,25 @@ export default defineProject({
       ],
     },
     en: {
-      title: 'Recopa · Pet Shop and 24h Veterinary Hospital',
+      title: 'Recopa',
+      banner: 'Pet Shop and Veterinary Hospital Website',
       summary:
-        'Website for a pet shop and 24-hour veterinary hospital, with a store, bath plans and orders through WhatsApp.',
+        'Website for a pet shop and 24-hour veterinary hospital, with a product store, bath plans and orders through WhatsApp.',
       impact:
-        'Content edited in a Google spreadsheet with no admin panel or server, and a site that never goes blank thanks to fallback data.',
+        'The team updates prices, banners and products in a Google spreadsheet, with no need to call a developer.',
       overview:
-        'Static website for Recopa, in Ji-Paraná (Rondônia, Brazil), with three pages: home, pet shop and hospital. It brings together banners, unlimited bath plans, a product catalog with cart, the veterinary team and directions to each location. It runs on any regular hosting with no build step.',
+        'Website for Recopa, in Ji-Paraná (Rondônia, Brazil), with three pages: home, pet shop and hospital. It shows promotion banners, bath plans, the product store, the veterinary team and directions to each location.',
       problem:
-        'The business needed to present two stores and a 24-hour hospital, update prices, banners and products without depending on a developer, and turn visits into WhatsApp conversations.',
+        'The business needed to present two stores and a hospital open 24 hours, change prices and promotions easily and turn website visits into WhatsApp conversations.',
       audience:
         'Local dog and cat owners looking for veterinary care, grooming or everyday pet products.',
       highlights: [
-        'Data loaded from a Google spreadsheet, cached in the browser, with rows disabled through an "Active" column.',
-        'Per-section fallback data: if the spreadsheet fails or is empty, the site stays complete.',
-        'Store with filters, search, sorting and a cart that sends the order to the WhatsApp of the chosen location.',
-        'Carousel that reads the edge color of each banner to build the background band.',
-        '"Directions" section with a map and shortcuts to Google Maps and Waze.',
-        '60 automated tests: links, icons, basic accessibility, store, cart and 8 screen widths from 360 to 1920 px.',
+        'Prices, banners and products updated through a simple spreadsheet.',
+        'If the spreadsheet has a problem, the site stays online with all its information.',
+        'Store with search and a cart that sends the order straight to the WhatsApp of the chosen location.',
+        '"Directions" buttons that open Google Maps or Waze.',
+        'Works well on phones, tablets and computers.',
+        'Automatically tested before every release.',
       ],
       architecture: [
         {
@@ -185,24 +187,25 @@ export default defineProject({
       ],
     },
     es: {
-      title: 'Recopa · Pet Shop y Hospital Veterinario 24h',
+      title: 'Recopa',
+      banner: 'Sitio para Pet Shop y Hospital Veterinario',
       summary:
-        'Sitio de un pet shop y hospital veterinario 24 horas, con tienda, planes de baño y pedidos por WhatsApp.',
+        'Sitio de un pet shop y hospital veterinario 24 horas, con tienda de productos, planes de baño y pedidos por WhatsApp.',
       impact:
-        'Contenido editado en una planilla de Google, sin panel ni servidor, y un sitio que nunca queda en blanco gracias a los datos de respaldo.',
+        'El propio equipo actualiza precios, banners y productos en una planilla de Google, sin necesidad de llamar a un programador.',
       overview:
-        'Sitio estático de Recopa, en Ji-Paraná (Rondônia, Brasil), con tres páginas: inicio, pet shop y hospital. Reúne banners, planes de baño ilimitado, catálogo de productos con carrito, equipo veterinario y cómo llegar a cada local. Funciona en cualquier hosting común, sin etapa de build.',
+        'Sitio de Recopa, en Ji-Paraná (Rondônia, Brasil), con tres páginas: inicio, pet shop y hospital. Muestra los banners de promociones, los planes de baño, la tienda de productos, el equipo veterinario y cómo llegar a cada local.',
       problem:
-        'El negocio necesitaba presentar dos tiendas y un hospital 24 horas, actualizar precios, banners y productos sin depender de un desarrollador y convertir visitas en conversaciones por WhatsApp.',
+        'El negocio necesitaba presentar dos tiendas y un hospital que funciona 24 horas, cambiar precios y promociones con facilidad y convertir las visitas al sitio en conversaciones por WhatsApp.',
       audience:
         'Dueños de perros y gatos de la ciudad que buscan atención veterinaria, baño y peluquería o productos para el día a día.',
       highlights: [
-        'Datos cargados desde una planilla de Google, con caché en el navegador y filas desactivadas por la columna "Activo".',
-        'Datos de respaldo por sección: si la planilla falla o llega vacía, el sitio sigue completo.',
-        'Tienda con filtros, búsqueda, orden y carrito que envía el pedido al WhatsApp del local elegido.',
-        'Carrusel que lee el color de los bordes de cada banner para componer la franja de fondo.',
-        '"Cómo llegar" con mapa y accesos a Google Maps y Waze.',
-        '60 pruebas automatizadas: enlaces, íconos, accesibilidad básica, tienda, carrito y 8 anchos de pantalla de 360 a 1920 px.',
+        'Precios, banners y productos actualizados en una planilla simple.',
+        'Si la planilla tiene algún problema, el sitio sigue en línea con toda la información.',
+        'Tienda con búsqueda y carrito que envía el pedido directo al WhatsApp del local elegido.',
+        'Botones "Cómo llegar" que abren Google Maps o Waze.',
+        'Funciona bien en el celular, la tablet y la computadora.',
+        'Probado automáticamente antes de cada publicación.',
       ],
       architecture: [
         {

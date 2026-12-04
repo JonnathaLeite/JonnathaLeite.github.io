@@ -30,7 +30,7 @@ describe('seção de projetos', () => {
     expect(screen.getAllByTestId('project-card')).toHaveLength(projects.length);
 
     const filters = screen.getByRole('group', { name: 'Filtrar por categoria' });
-    await user.click(within(filters).getByRole('button', { name: /Sistemas Desktop/ }));
+    await user.click(within(filters).getByRole('button', { name: /Programas para computador/ }));
     await waitFor(
       () =>
         expect(screen.getAllByTestId('project-card').map((card) => card.dataset.slug)).toEqual([
@@ -38,10 +38,9 @@ describe('seção de projetos', () => {
         ]),
       { timeout: 3000 },
     );
-    expect(within(filters).getByRole('button', { name: /Sistemas Desktop/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(
+      within(filters).getByRole('button', { name: /Programas para computador/ }),
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('busca e exibe estado vazio com opção de limpar', async () => {

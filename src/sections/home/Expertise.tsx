@@ -1,13 +1,10 @@
 import type { LucideIcon } from 'lucide-react';
-import { FlaskConical, Gauge, LayoutDashboard, WifiOff, Workflow } from 'lucide-react';
+import { ShieldCheck, Gauge, LayoutDashboard, WifiOff, Workflow } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Container } from '@/components/layout/Container';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Tag } from '@/components/ui/Tag';
-import { projects } from '@/data/projects';
 import { cn } from '@/lib/cn';
-import { rankedStack } from '@/lib/stack';
 
 type ItemKey = 'management' | 'offline' | 'web' | 'automation' | 'quality';
 
@@ -16,7 +13,7 @@ const items: Array<{ key: ItemKey; icon: LucideIcon; className: string }> = [
   { key: 'offline', icon: WifiOff, className: 'md:col-span-2' },
   { key: 'web', icon: Gauge, className: 'md:col-span-2' },
   { key: 'automation', icon: Workflow, className: 'md:col-span-2' },
-  { key: 'quality', icon: FlaskConical, className: 'md:col-span-2' },
+  { key: 'quality', icon: ShieldCheck, className: 'md:col-span-2' },
 ];
 
 const cardBase =
@@ -24,7 +21,6 @@ const cardBase =
 
 export function Expertise() {
   const { t } = useTranslation('home');
-  const stack = rankedStack(projects);
 
   return (
     <section aria-labelledby="especialidades-title" id="especialidades" className="py-24 sm:py-32">
@@ -66,23 +62,6 @@ export function Expertise() {
               </Reveal>
             </li>
           ))}
-
-          <li className="md:col-span-6">
-            <Reveal delay={0.25}>
-              <article className={cn(cardBase, 'flex flex-col gap-5 md:flex-row md:items-center')}>
-                <h3 className="text-subtle shrink-0 font-mono text-xs tracking-widest uppercase md:w-40">
-                  {t('expertise.items.stack.title')}
-                </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {stack.map((tech) => (
-                    <li key={tech}>
-                      <Tag className="px-2.5 py-1 text-xs">{tech}</Tag>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          </li>
         </ul>
       </Container>
     </section>
