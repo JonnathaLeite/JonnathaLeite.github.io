@@ -57,5 +57,9 @@
   "meta": {
     "homeTitle": "{{brand}} · Sites, sistemas e programas sob medida",
     "homeDescription": "Sites, sistemas de gestão e programas para computador feitos sob medida, do primeiro rascunho até estar no ar e funcionando."
+  },
+  "routeError": {
+    "title": "Não foi possível abrir esta página.",
+    "reload": "Recarregar"
   }
 }

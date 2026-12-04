@@ -57,5 +57,9 @@
   "meta": {
     "homeTitle": "{{brand}} · Custom websites, systems and software",
     "homeDescription": "Websites, management systems and desktop software built around your business, from the first sketch until it is live and running."
+  },
+  "routeError": {
+    "title": "This page could not be opened.",
+    "reload": "Reload"
   }
 }

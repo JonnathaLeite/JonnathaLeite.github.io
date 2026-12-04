@@ -1,12 +1,15 @@
 import { createBrowserRouter } from 'react-router';
 import { Layout } from '@/components/layout/Layout';
+import { RouteError } from '@/components/layout/RouteError';
 import { LEGAL_PAGES } from '@/config/legal';
 import Home from '@/pages/Home';
+import { LegalPage } from '@/pages/Legal';
 
 export const router = createBrowserRouter(
   [
     {
       element: <Layout />,
+      errorElement: <RouteError />,
       children: [
         { index: true, element: <Home /> },
         {
@@ -15,10 +18,7 @@ export const router = createBrowserRouter(
         },
         ...LEGAL_PAGES.map(({ document, path }) => ({
           path: path.slice(1),
-          lazy: async () => {
-            const { LegalPage } = await import('@/pages/Legal');
-            return { Component: () => <LegalPage document={document} /> };
-          },
+          element: <LegalPage document={document} />,
         })),
         {
           path: '*',
