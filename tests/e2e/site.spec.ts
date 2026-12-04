@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { site } from '../../src/config/site';
 
 test.use({ locale: 'pt-BR', colorScheme: 'light' });
 
@@ -151,7 +152,7 @@ test.describe('segurança, privacidade e SEO', () => {
   test('páginas pré-renderizadas têm meta tags próprias', async ({ request }) => {
     const html = await (await request.get('/projetos/recopa.html')).text();
     expect(html).toContain(
-      '<title>Recopa · Petshop e Hospital Veterinário 24h · JL Tecnologia</title>',
+      `<title>Recopa · Petshop e Hospital Veterinário 24h · ${site.name}</title>`,
     );
     expect(html).toMatch(
       /<meta property="og:image" content="https:\/\/[^"]+recopa\/index-desktop\.webp"/,

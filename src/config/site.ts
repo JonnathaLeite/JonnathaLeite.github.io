@@ -9,6 +9,8 @@ export interface SiteConfig {
   owner: string;
   /** Monograma do logotipo. */
   shortName: string;
+  /** Logotipo em duas linhas (destaque e complemento). Sem ele, o nome aparece em uma linha. */
+  wordmark?: [string, string];
   /** Domínio público, sem barra final. */
   url: string;
   /** Subcaminho de publicação: '/' para domínio próprio ou usuario.github.io, '/repo/' para páginas de projeto. */
@@ -25,9 +27,10 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: 'JL Tecnologia',
+  name: 'JL Inovações Tecnológicas',
   owner: 'Jonnatha Leite',
   shortName: 'JL',
+  wordmark: ['JL Inovações', 'Tecnológicas'],
   url: 'https://jonnathaleite.github.io',
   basePath: '/',
   email: 'leite.jonnatha@gmail.com',

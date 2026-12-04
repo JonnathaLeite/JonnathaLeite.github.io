@@ -16,7 +16,16 @@ export function Logo() {
       >
         {site.shortName}
       </span>
-      <span className="text-[15px] font-semibold tracking-tight">{site.name}</span>
+      {site.wordmark ? (
+        <span className="flex flex-col leading-none">
+          <span className="text-[15px] font-semibold tracking-tight">{site.wordmark[0]}</span>
+          <span className="text-muted mt-1 font-mono text-[9.5px] tracking-[0.2em] uppercase">
+            {site.wordmark[1]}
+          </span>
+        </span>
+      ) : (
+        <span className="text-[15px] font-semibold tracking-tight">{site.name}</span>
+      )}
     </Link>
   );
 }
