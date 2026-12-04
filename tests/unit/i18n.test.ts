@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { resources, toLocale } from '@/i18n';
+import { toLocale } from '@/i18n';
+import { resources } from '@/i18n/resources';
 
 function keys(value: unknown, prefix = ''): string[] {
   if (Array.isArray(value))

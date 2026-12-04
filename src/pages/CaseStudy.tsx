@@ -13,10 +13,10 @@ import { Reveal } from '@/components/ui/Reveal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Tag } from '@/components/ui/Tag';
 import { buttonClasses } from '@/components/ui/button';
-import { site } from '@/config/site';
 import { adjacentProjects, getProject } from '@/data/projects';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useLocale } from '@/hooks/useLocale';
+import { pageTitle } from '@/lib/seo';
 import NotFound from './NotFound';
 
 function Block({ index, title, children }: { index: string; title: string; children: ReactNode }) {
@@ -57,7 +57,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
   const { previous, next } = adjacentProjects(slug);
 
   useDocumentMeta({
-    title: `${content.title} · ${site.name}`,
+    title: pageTitle(content.title),
     description: content.summary,
     path: `/projetos/${project.slug}`,
     image: project.media.cover?.src,

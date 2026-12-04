@@ -1,6 +1,6 @@
 import { Mail, MessageCircle } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon } from '@/components/ui/BrandIcons';
-import type { ChannelKey } from './contactChannels';
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import type { ChannelKey } from '@/lib/contact';
 
 export function ChannelIcon({ channel, size = 16 }: { channel: ChannelKey; size?: number }) {
   switch (channel) {

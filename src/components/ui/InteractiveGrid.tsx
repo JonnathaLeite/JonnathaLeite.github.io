@@ -58,6 +58,74 @@ export function InteractiveGrid({ className }: { className?: string }) {
     let frame = 0;
     let visible = true;
 
+    const index = (c: number, r: number) => r * (cols + 1) + c;
+    const px = (c: number, r: number) => c * cell + (ox[index(c, r)] ?? 0);
+    const py = (c: number, r: number) => r * cell + (oy[index(c, r)] ?? 0);
+    const fill = (alpha: number) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
+
+    const fillCell = (c: number, r: number, alpha: number) => {
+      ctx.fillStyle = fill(alpha);
+      ctx.beginPath();
+      ctx.moveTo(px(c, r), py(c, r));
+      ctx.lineTo(px(c + 1, r), py(c + 1, r));
+      ctx.lineTo(px(c + 1, r + 1), py(c + 1, r + 1));
+      ctx.lineTo(px(c, r + 1), py(c, r + 1));
+      ctx.closePath();
+      ctx.fill();
+    };
+
+    const draw = (now: number) => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Células piscando sozinhas.
+      pulses = pulses.filter((pulse) => now - pulse.born < PULSE_LIFE);
+      for (const pulse of pulses) {
+        const t = (now - pulse.born) / PULSE_LIFE;
+        fillCell(pulse.col, pulse.row, Math.sin(Math.PI * t) * 0.16);
+      }
+
+      // Células perto do cursor.
+      if (mouse.active) {
+        const mc = Math.floor(mouse.x / cell);
+        const mr = Math.floor(mouse.y / cell);
+        const reach = Math.ceil(RADIUS / cell);
+        for (let r = Math.max(0, mr - reach); r <= Math.min(rows - 1, mr + reach); r++) {
+          for (let c = Math.max(0, mc - reach); c <= Math.min(cols - 1, mc + reach); c++) {
+            const d = Math.hypot((c + 0.5) * cell - mouse.x, (r + 0.5) * cell - mouse.y);
+            if (d < RADIUS) fillCell(c, r, (1 - d / RADIUS) ** 2 * 0.32);
+          }
+        }
+      }
+
+      ctx.strokeStyle = colors.line;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let r = 0; r <= rows; r++) {
+        ctx.moveTo(px(0, r), py(0, r));
+        for (let c = 1; c <= cols; c++) ctx.lineTo(px(c, r), py(c, r));
+      }
+      for (let c = 0; c <= cols; c++) {
+        ctx.moveTo(px(c, 0), py(c, 0));
+        for (let r = 1; r <= rows; r++) ctx.lineTo(px(c, r), py(c, r));
+      }
+      ctx.stroke();
+
+      // Pontos nos cruzamentos perto do cursor.
+      if (mouse.active) {
+        for (let r = 0; r <= rows; r++) {
+          for (let c = 0; c <= cols; c++) {
+            const d = Math.hypot(c * cell - mouse.x, r * cell - mouse.y);
+            if (d < RADIUS) {
+              ctx.fillStyle = fill((1 - d / RADIUS) * 0.9);
+              ctx.beginPath();
+              ctx.arc(px(c, r), py(c, r), 1.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+    };
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -76,22 +144,6 @@ export function InteractiveGrid({ className }: { className?: string }) {
       vy = new Float32Array(size);
       pulses = [];
       draw(performance.now());
-    };
-
-    const index = (c: number, r: number) => r * (cols + 1) + c;
-    const px = (c: number, r: number) => c * cell + (ox[index(c, r)] ?? 0);
-    const py = (c: number, r: number) => r * cell + (oy[index(c, r)] ?? 0);
-    const fill = (alpha: number) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
-
-    const fillCell = (c: number, r: number, alpha: number) => {
-      ctx.fillStyle = fill(alpha);
-      ctx.beginPath();
-      ctx.moveTo(px(c, r), py(c, r));
-      ctx.lineTo(px(c + 1, r), py(c + 1, r));
-      ctx.lineTo(px(c + 1, r + 1), py(c + 1, r + 1));
-      ctx.lineTo(px(c, r + 1), py(c, r + 1));
-      ctx.closePath();
-      ctx.fill();
     };
 
     const step = () => {
@@ -117,58 +169,6 @@ export function InteractiveGrid({ className }: { className?: string }) {
         }
       }
     };
-
-    function draw(now: number) {
-      ctx!.clearRect(0, 0, width, height);
-
-      // Células piscando sozinhas.
-      pulses = pulses.filter((pulse) => now - pulse.born < PULSE_LIFE);
-      for (const pulse of pulses) {
-        const t = (now - pulse.born) / PULSE_LIFE;
-        fillCell(pulse.col, pulse.row, Math.sin(Math.PI * t) * 0.16);
-      }
-
-      // Células perto do cursor.
-      if (mouse.active) {
-        const mc = Math.floor(mouse.x / cell);
-        const mr = Math.floor(mouse.y / cell);
-        const reach = Math.ceil(RADIUS / cell);
-        for (let r = Math.max(0, mr - reach); r <= Math.min(rows - 1, mr + reach); r++) {
-          for (let c = Math.max(0, mc - reach); c <= Math.min(cols - 1, mc + reach); c++) {
-            const d = Math.hypot((c + 0.5) * cell - mouse.x, (r + 0.5) * cell - mouse.y);
-            if (d < RADIUS) fillCell(c, r, (1 - d / RADIUS) ** 2 * 0.32);
-          }
-        }
-      }
-
-      ctx!.strokeStyle = colors.line;
-      ctx!.lineWidth = 1;
-      ctx!.beginPath();
-      for (let r = 0; r <= rows; r++) {
-        ctx!.moveTo(px(0, r), py(0, r));
-        for (let c = 1; c <= cols; c++) ctx!.lineTo(px(c, r), py(c, r));
-      }
-      for (let c = 0; c <= cols; c++) {
-        ctx!.moveTo(px(c, 0), py(c, 0));
-        for (let r = 1; r <= rows; r++) ctx!.lineTo(px(c, r), py(c, r));
-      }
-      ctx!.stroke();
-
-      // Pontos nos cruzamentos perto do cursor.
-      if (mouse.active) {
-        for (let r = 0; r <= rows; r++) {
-          for (let c = 0; c <= cols; c++) {
-            const d = Math.hypot(c * cell - mouse.x, r * cell - mouse.y);
-            if (d < RADIUS) {
-              ctx!.fillStyle = fill((1 - d / RADIUS) * 0.9);
-              ctx!.beginPath();
-              ctx!.arc(px(c, r), py(c, r), 1.8, 0, Math.PI * 2);
-              ctx!.fill();
-            }
-          }
-        }
-      }
-    }
 
     const loop = (now: number) => {
       frame = 0;

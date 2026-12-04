@@ -1,7 +1,8 @@
 import fernandesSa from './fernandes-sa';
 import rebanho from './rebanho';
 import recopa from './recopa';
-import { CATEGORIES, type Category, type Locale, type Project, type ProjectContent } from './types';
+import type { Locale } from '@/i18n/locales';
+import { CATEGORIES, type Category, type Project } from './types';
 
 /** Ordem de exibição na vitrine. Para publicar um projeto novo, importe o arquivo e inclua-o aqui. */
 export const projects: Project[] = [rebanho, recopa, fernandesSa];
@@ -13,10 +14,6 @@ export function getProject(slug: string): Project | undefined {
 /** Categorias com pelo menos um projeto, na ordem definida em CATEGORIES. */
 export function usedCategories(list: Project[] = projects): Category[] {
   return CATEGORIES.filter((category) => list.some((project) => project.category === category));
-}
-
-export function contentFor(project: Project, locale: Locale): ProjectContent {
-  return project.content[locale];
 }
 
 function normalize(value: string): string {

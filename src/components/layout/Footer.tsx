@@ -3,15 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { buttonClasses } from '@/components/ui/button';
-import { ChannelIcon } from './ChannelIcon';
+import { LEGAL_PAGES } from '@/config/legal';
+import { contactChannels } from '@/lib/contact';
+import { ChannelIcon } from '@/components/ui/ChannelIcon';
 import { Container } from './Container';
-import { availableChannels } from './contactChannels';
 import { Logo } from './Logo';
 import { NAV_ITEMS } from './navigation';
 
 export function Footer() {
-  const { t } = useTranslation();
-  const channels = availableChannels(t('cta.contactMessage'));
+  const { t } = useTranslation(['common', 'legal']);
+  const channels = contactChannels(t('cta.contactMessage'));
   const year = new Date().getFullYear();
 
   return (
@@ -34,23 +35,18 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/privacidade" className="text-muted hover:text-fg transition-colors">
-                {t('footer.privacy')}
-              </Link>
-            </li>
           </ul>
         </nav>
 
         <ul className="space-y-2.5 text-sm">
-          {channels.map((channel) => (
-            <li key={channel.key}>
+          {channels.map((link) => (
+            <li key={link.channel}>
               <ExternalLink
-                href={channel.href}
+                href={link.href}
                 className="text-muted hover:text-fg inline-flex items-center gap-2.5 transition-colors"
               >
-                <ChannelIcon channel={channel.key} />
-                {t(`channels.${channel.key}`)}
+                <ChannelIcon channel={link.channel} />
+                {t(`channels.${link.channel}`)}
               </ExternalLink>
             </li>
           ))}
@@ -58,7 +54,20 @@ export function Footer() {
       </Container>
 
       <Container className="border-line text-subtle flex flex-col-reverse items-start justify-between gap-4 border-t py-6 text-xs sm:flex-row sm:items-center">
-        <p>{t('footer.rights', { year })}</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <p>{t('footer.rights', { year })}</p>
+          <nav aria-label={t('footer.legal')}>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {LEGAL_PAGES.map(({ document, path }) => (
+                <li key={document}>
+                  <Link to={path} className="hover:text-fg transition-colors">
+                    {t(`legal:documents.${document}.title`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
         <a
           href="#topo"
           className={buttonClasses('ghost', 'sm', 'h-8 px-3 text-xs')}

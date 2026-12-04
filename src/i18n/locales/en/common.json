@@ -1,13 +1,12 @@
 {
   "brand": {
-    "tagline": "Software engineering for real businesses",
-    "role": "Software engineering studio"
+    "tagline": "Custom websites, systems and software for your business"
   },
   "nav": {
     "label": "Main navigation",
     "home": "Home",
     "projects": "Projects",
-    "expertise": "Services",
+    "services": "Services",
     "about": "About",
     "contact": "Contact"
   },
@@ -46,9 +45,9 @@
   },
   "footer": {
     "rights": "© {{year}} {{brand}}. All rights reserved.",
-    "privacy": "Privacy Policy",
     "backToTop": "Back to top",
-    "externalHint": "opens in a new tab"
+    "externalHint": "opens in a new tab",
+    "legal": "Legal"
   },
   "notFound": {
     "title": "Page not found",
@@ -56,10 +55,7 @@
     "back": "Back to home"
   },
   "meta": {
-    "homeTitle": "{{brand}} · Software engineering for real businesses",
-    "homeDescription": "Management systems, desktop applications, websites and automations built with clean architecture, automated tests and continuous delivery.",
-    "privacyTitle": "Privacy Policy · {{brand}}",
-    "privacyDescription": "How this website handles personal data, in compliance with Brazil's LGPD.",
-    "notFoundTitle": "Page not found · {{brand}}"
+    "homeTitle": "{{brand}} · Custom websites, systems and software",
+    "homeDescription": "Websites, management systems and desktop software built around your business, from the first sketch until it is live and running."
   }
 }

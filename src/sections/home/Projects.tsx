@@ -8,6 +8,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { buttonClasses } from '@/components/ui/button';
 import { filterProjects, projects, usedCategories } from '@/data/projects';
 import { useLocale } from '@/hooks/useLocale';
+import { EASE_SMOOTH } from '@/lib/easing';
 
 export function Projects() {
   const { t } = useTranslation('projects');
@@ -65,7 +66,7 @@ export function Projects() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.3, ease: EASE_SMOOTH }}
                   className="h-full"
                 >
                   <ProjectCard project={project} />

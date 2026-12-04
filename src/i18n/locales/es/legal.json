@@ -1,0 +1,324 @@
+{
+  "eyebrow": "Documentos legales",
+  "updated": "Última actualización: {{date}}",
+  "summaryTitle": "En resumen",
+  "translationNote": "Esta traducción se ofrece por conveniencia. La versión en portugués es la oficial y prevalece en caso de divergencia.",
+  "identity": {
+    "title": "Responsable",
+    "owner": "Nombre",
+    "brand": "Marca",
+    "document": "Identificación fiscal",
+    "city": "Ciudad",
+    "email": "Contacto"
+  },
+  "documents": {
+    "privacy": {
+      "title": "Política de Privacidad",
+      "description": "Cómo {{brand}} trata los datos personales en este sitio, de acuerdo con la Ley General de Protección de Datos de Brasil (LGPD).",
+      "intro": "Esta política explica qué datos personales se tratan cuando visitas este sitio o te comunicas con {{brand}}, para qué se usan y cuáles son tus derechos, conforme a la Ley General de Protección de Datos Personales de Brasil (Ley nº 13.709/2018, LGPD).",
+      "summary": [
+        "Este sitio no usa cookies, herramientas de análisis, publicidad ni rastreadores.",
+        "No hay formularios ni registro: solo recibimos los datos que decidas enviar al comunicarte con nosotros.",
+        "Tu navegador guarda solo la preferencia de tema y de idioma, que no te identifican.",
+        "Puedes pedir el acceso, la corrección o la eliminación de tus datos en cualquier momento."
+      ],
+      "sections": [
+        {
+          "title": "1. Responsable del tratamiento",
+          "body": [
+            "El responsable de los datos personales tratados a través de este sitio es {{owner}}, al frente de {{brand}}, identificado en el recuadro al inicio de esta página.",
+            "El canal de atención al titular es el correo {{email}}. Al encuadrarse como agente de tratamiento de pequeño porte, {{brand}} está dispensada de designar un encargado de protección de datos (art. 41 de la LGPD y Resolución CD/ANPD nº 2/2022), pero mantiene este canal para recibir y responder tus solicitudes."
+          ]
+        },
+        {
+          "title": "2. Qué datos tratamos",
+          "body": ["Los datos tratados dependen de cómo uses el sitio:"],
+          "list": [
+            "Navegación: el sitio no recopila datos personales por su cuenta. No tiene formularios, inicio de sesión, comentarios, cookies, píxeles publicitarios ni herramientas de análisis de audiencia.",
+            "Registros técnicos del alojamiento: como cualquier servidor, el proveedor de alojamiento (GitHub Pages, de GitHub, Inc.) puede registrar datos técnicos de acceso, como dirección IP, fecha, hora y navegador, para la seguridad y el funcionamiento del servicio. {{brand}} no tiene acceso a esos registros.",
+            "Contacto: si nos escribes por correo, WhatsApp u otro canal indicado en el sitio, trataremos los datos que tú mismo envíes, como nombre, teléfono, correo, empresa y el contenido del mensaje.",
+            "Preferencias: el tema y el idioma elegidos quedan guardados en tu propio navegador, como se describe en la Política de Cookies."
+          ]
+        },
+        {
+          "title": "3. Para qué usamos los datos y con qué base legal",
+          "table": {
+            "headers": ["Situación", "Finalidad", "Base legal (LGPD)"],
+            "rows": [
+              [
+                "Pedido de presupuesto o de proyecto",
+                "Responder, entender la necesidad y preparar una propuesta",
+                "Procedimientos preliminares a un contrato, a pedido del titular (art. 7º, V)"
+              ],
+              [
+                "Proyecto contratado",
+                "Ejecutar el contrato, emitir documentos y brindar soporte",
+                "Ejecución de contrato (art. 7º, V) y cumplimiento de obligación legal (art. 7º, II)"
+              ],
+              [
+                "Otros mensajes",
+                "Responder dudas y solicitudes",
+                "Interés legítimo (art. 7º, IX), respetando tus derechos y expectativas"
+              ],
+              [
+                "Tema e idioma",
+                "Recordar tus preferencias de visualización",
+                "Quedan solo en tu navegador y no se nos envían"
+              ]
+            ]
+          },
+          "note": [
+            "No usamos tus datos para publicidad, no vendemos datos ni tomamos decisiones automatizadas sobre ti."
+          ]
+        },
+        {
+          "title": "4. Con quién se pueden compartir los datos",
+          "body": [
+            "No vendemos ni alquilamos datos personales. Solo se comparten en estas situaciones:"
+          ],
+          "list": [
+            "Proveedores que hacen posible el sitio y el contacto: GitHub, que aloja el sitio; Google, que presta el servicio de correo; y WhatsApp (Meta), cuando eliges ese canal. Cada uno trata los datos según su propia política de privacidad.",
+            "Profesionales de contabilidad y asesoría jurídica, cuando sea necesario para cumplir obligaciones legales relacionadas con un contrato.",
+            "Autoridades públicas, cuando exista obligación legal, regulatoria u orden judicial."
+          ],
+          "links": [
+            {
+              "label": "Declaración de privacidad de GitHub",
+              "href": "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement"
+            },
+            {
+              "label": "Política de privacidad de Google",
+              "href": "https://policies.google.com/privacy?hl=es"
+            }
+          ]
+        },
+        {
+          "title": "5. Transferencia internacional",
+          "body": [
+            "Los proveedores mencionados pueden almacenar datos en servidores fuera de Brasil, principalmente en Estados Unidos. Estas transferencias se realizan en los supuestos del art. 33 de la LGPD, como cuando son necesarias para atender tu pedido de contacto o ejecutar un contrato, y con proveedores que adoptan garantías de protección de datos."
+          ]
+        },
+        {
+          "title": "6. Por cuánto tiempo guardamos los datos",
+          "body": [
+            "Los mensajes de contacto que no resulten en un contrato se guardan hasta 12 meses y luego se eliminan.",
+            "Los datos vinculados a un contrato se guardan mientras esté vigente y, después, durante el plazo necesario para cumplir obligaciones legales y ejercer derechos en procesos judiciales, administrativos o arbitrales (art. 16 de la LGPD)."
+          ]
+        },
+        {
+          "title": "7. Seguridad",
+          "body": [
+            "El sitio se sirve solo por conexión segura (HTTPS), no tiene base de datos ni área de inicio de sesión y no carga scripts de terceros. Los mensajes recibidos quedan en cuentas de acceso restringido, protegidas por medidas técnicas y administrativas adecuadas (art. 46 de la LGPD).",
+            "Si ocurre un incidente de seguridad que pueda causar un riesgo o daño relevante, tú y la ANPD serán notificados, conforme al art. 48 de la LGPD."
+          ]
+        },
+        {
+          "title": "8. Tus derechos",
+          "body": ["Según el art. 18 de la LGPD, puedes solicitar en cualquier momento:"],
+          "list": [
+            "la confirmación de que tratamos tus datos;",
+            "el acceso a tus datos;",
+            "la corrección de datos incompletos, inexactos o desactualizados;",
+            "la anonimización, el bloqueo o la eliminación de datos innecesarios, excesivos o tratados en contra de la ley;",
+            "la portabilidad de los datos a otro proveedor;",
+            "la eliminación de los datos tratados con base en tu consentimiento;",
+            "información sobre con quién compartimos tus datos;",
+            "información sobre la posibilidad de no dar tu consentimiento y sus consecuencias;",
+            "la revocación del consentimiento;",
+            "la oposición a un tratamiento realizado en contra de la ley."
+          ],
+          "note": [
+            "Para ejercer estos derechos, escribe a {{email}}. Podemos pedirte que confirmes tu identidad para proteger tus datos. La respuesta completa se envía en hasta 15 días (art. 19 de la LGPD).",
+            "También puedes presentar una petición ante la Autoridad Nacional de Protección de Datos de Brasil (ANPD)."
+          ],
+          "links": [
+            {
+              "label": "Autoridad Nacional de Protección de Datos (ANPD)",
+              "href": "https://www.gov.br/anpd/pt-br"
+            }
+          ]
+        },
+        {
+          "title": "9. Niños y adolescentes",
+          "body": [
+            "Este sitio está dirigido a empresas y profesionales y no está destinado a menores de 18 años. No tratamos intencionalmente datos de niños y adolescentes; si esto ocurre, los datos se eliminarán en cuanto se identifiquen."
+          ]
+        },
+        {
+          "title": "10. Cookies y almacenamiento en el navegador",
+          "body": [
+            "Este sitio no usa cookies. Lo que queda guardado en tu navegador se describe en la Política de Cookies."
+          ],
+          "links": [
+            {
+              "label": "Política de Cookies",
+              "href": "/cookies"
+            }
+          ]
+        },
+        {
+          "title": "11. Cambios en esta política",
+          "body": [
+            "Esta política puede actualizarse para reflejar cambios en el sitio, en los servicios o en la legislación. La fecha de la última actualización aparece al inicio de esta página."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Términos de Uso",
+      "description": "Condiciones de uso del sitio de {{brand}}.",
+      "intro": "Estos términos regulan el uso de este sitio. Al navegar por él, aceptas las condiciones a continuación.",
+      "summary": [
+        "El sitio presenta los servicios y proyectos de {{brand}}; no es una tienda y no realiza ventas.",
+        "Los presupuestos y contrataciones se formalizan en una propuesta y un contrato propios.",
+        "Los textos, el diseño y el código del sitio están protegidos por derechos de autor.",
+        "Las marcas e imágenes de clientes pertenecen a sus respectivos titulares."
+      ],
+      "sections": [
+        {
+          "title": "1. Sobre el sitio",
+          "body": [
+            "Este sitio es mantenido por {{owner}}, al frente de {{brand}}, y tiene carácter informativo: presenta servicios de desarrollo de sitios, sistemas y programas, además de proyectos realizados o en curso.",
+            "El contenido publicado no es una oferta de contratación. El alcance, los plazos y los valores de cada trabajo se definen en una propuesta y un contrato específicos, que prevalecen sobre la información de este sitio."
+          ]
+        },
+        {
+          "title": "2. Uso permitido",
+          "body": [
+            "Puedes navegar, leer y compartir los enlaces de este sitio libremente. No está permitido:"
+          ],
+          "list": [
+            "usar el sitio con fines ilícitos o que violen derechos de terceros;",
+            "intentar acceder a sistemas o datos sin autorización, o perjudicar el funcionamiento del sitio;",
+            "copiar, reproducir o redistribuir el contenido con fines comerciales sin autorización previa y por escrito."
+          ]
+        },
+        {
+          "title": "3. Propiedad intelectual",
+          "body": [
+            "Los textos, el diseño, la identidad de la marca y el código de este sitio pertenecen a {{brand}} y están protegidos por la Ley de Derechos de Autor de Brasil (Ley nº 9.610/1998) y la Ley de Propiedad Industrial (Ley nº 9.279/1996).",
+            "Los nombres, marcas, logotipos e imágenes de clientes se muestran solo para presentar el portafolio y pertenecen a sus respectivos titulares. Su exhibición no transfiere ningún derecho sobre ellos.",
+            "Cuando las pantallas de sistemas muestran registros, los datos exhibidos son ficticios, creados solo para demostración."
+          ]
+        },
+        {
+          "title": "4. Enlaces y sitios de terceros",
+          "body": [
+            "Algunos proyectos tienen enlaces a demostraciones, repositorios o sitios de clientes. Esas direcciones son responsabilidad de sus titulares, pueden cambiar o dejar de estar disponibles sin aviso y siguen sus propias políticas."
+          ]
+        },
+        {
+          "title": "5. Disponibilidad y responsabilidad",
+          "body": [
+            "Procuramos mantener el sitio disponible y con información correcta, pero puede tener interrupciones y mantenimientos. Las imprecisiones se corregirán en cuanto se identifiquen.",
+            "{{brand}} responde por los daños que cause conforme a la legislación aplicable, incluido el Código de Defensa del Consumidor de Brasil, cuando corresponda. No responde por daños derivados del uso indebido del sitio, de fallas en la conexión del usuario ni del contenido de sitios de terceros."
+          ]
+        },
+        {
+          "title": "6. Privacidad",
+          "body": [
+            "El tratamiento de datos personales se describe en la Política de Privacidad, y lo que queda guardado en el navegador, en la Política de Cookies."
+          ],
+          "links": [
+            {
+              "label": "Política de Privacidad",
+              "href": "/privacidade"
+            },
+            {
+              "label": "Política de Cookies",
+              "href": "/cookies"
+            }
+          ]
+        },
+        {
+          "title": "7. Cambios",
+          "body": [
+            "Estos términos pueden actualizarse en cualquier momento. La versión vigente es siempre la publicada en esta página, con la fecha de la última actualización al inicio."
+          ]
+        },
+        {
+          "title": "8. Ley aplicable y jurisdicción",
+          "body": [
+            "Estos términos se rigen por las leyes de Brasil. Los conflictos se resolverán en el foro del domicilio del usuario, cuando se trate de una relación de consumo (art. 101, I, del Código de Defensa del Consumidor de Brasil), o en el foro del domicilio del responsable del sitio, en los demás casos.",
+            "Las dudas sobre estos términos pueden enviarse a {{email}}."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Política de Cookies",
+      "description": "Este sitio no usa cookies. Mira lo que queda guardado en tu navegador y cómo borrarlo.",
+      "intro": "Esta política explica qué son las cookies, por qué este sitio no las usa y qué queda guardado en tu navegador, siguiendo la LGPD y la Guía Orientativa sobre Cookies de la ANPD.",
+      "summary": [
+        "No se graba ninguna cookie, ni por este sitio ni por terceros.",
+        "No hay herramientas de análisis, publicidad, redes sociales integradas ni rastreadores.",
+        "Solo dos preferencias quedan en tu navegador: tema e idioma.",
+        "Por eso, el sitio no muestra aviso de consentimiento de cookies."
+      ],
+      "sections": [
+        {
+          "title": "1. Qué son las cookies",
+          "body": [
+            "Las cookies son pequeños archivos que un sitio graba en el navegador para recordar información entre una visita y otra. Pueden servir para funciones esenciales, para guardar preferencias o para seguir la navegación, incluso por empresas de publicidad."
+          ]
+        },
+        {
+          "title": "2. Este sitio no usa cookies",
+          "body": [
+            "El sitio de {{brand}} no graba cookies propias y no carga contenido de otras empresas que pueda grabarlas. Las fuentes, imágenes y scripts se sirven desde el propio sitio."
+          ]
+        },
+        {
+          "title": "3. Qué queda guardado en tu navegador",
+          "body": [
+            "Para recordar tus preferencias, el sitio usa el almacenamiento local (localStorage) del navegador. A diferencia de una cookie, esta información nunca se envía a ningún servidor:"
+          ],
+          "table": {
+            "headers": ["Nombre", "Para qué sirve", "Duración", "Tipo"],
+            "rows": [
+              [
+                "theme",
+                "Recordar si elegiste el modo claro u oscuro",
+                "Hasta que borres los datos del sitio",
+                "Preferencia"
+              ],
+              [
+                "lang",
+                "Recordar el idioma elegido (portugués, inglés o español)",
+                "Hasta que borres los datos del sitio",
+                "Preferencia"
+              ]
+            ]
+          },
+          "note": [
+            "Estos valores no te identifican, no se comparten y no sirven para rastreo. Por eso no requieren consentimiento, pero puedes borrarlos cuando quieras."
+          ]
+        },
+        {
+          "title": "4. Enlaces a otros sitios",
+          "body": [
+            "Al hacer clic en enlaces a WhatsApp, correo, GitHub, LinkedIn o sitios de clientes, sales de este sitio. A partir de ahí, se aplican las políticas de cookies y de privacidad de esos servicios."
+          ]
+        },
+        {
+          "title": "5. Cómo borrar o bloquear",
+          "body": [
+            "Puedes borrar los datos de este sitio en la configuración de privacidad de tu navegador. Si bloqueas el almacenamiento local, el sitio sigue funcionando; solo el tema y el idioma no se recordarán en la próxima visita."
+          ]
+        },
+        {
+          "title": "6. Cambios",
+          "body": [
+            "Si el sitio llega a usar cookies que requieran consentimiento, esta política se actualizará y se te pedirá el consentimiento antes de grabar cualquier dato."
+          ],
+          "links": [
+            {
+              "label": "Política de Privacidad",
+              "href": "/privacidade"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

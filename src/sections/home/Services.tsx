@@ -19,18 +19,18 @@ const items: Array<{ key: ItemKey; icon: LucideIcon; className: string }> = [
 const cardBase =
   'group relative h-full overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/40 sm:p-7';
 
-export function Expertise() {
+export function Services() {
   const { t } = useTranslation('home');
 
   return (
-    <section aria-labelledby="especialidades-title" id="especialidades" className="py-24 sm:py-32">
+    <section aria-labelledby="servicos-title" id="servicos" className="py-24 sm:py-32">
       <Container>
         <SectionHeading
-          id="especialidades-title"
+          id="servicos-title"
           index="02"
-          eyebrow={t('expertise.eyebrow')}
-          title={t('expertise.title')}
-          subtitle={t('expertise.subtitle')}
+          eyebrow={t('services.eyebrow')}
+          title={t('services.title')}
+          subtitle={t('services.subtitle')}
         />
 
         <ul className="mt-14 grid gap-4 md:grid-cols-6">
@@ -53,10 +53,10 @@ export function Expertise() {
                       key === 'management' ? 'text-2xl' : 'text-lg',
                     )}
                   >
-                    {t(`expertise.items.${key}.title`)}
+                    {t(`services.items.${key}.title`)}
                   </h3>
                   <p className="text-muted relative mt-2 max-w-md text-sm leading-relaxed">
-                    {t(`expertise.items.${key}.text`)}
+                    {t(`services.items.${key}.text`)}
                   </p>
                 </article>
               </Reveal>

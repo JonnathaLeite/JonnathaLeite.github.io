@@ -7,7 +7,6 @@ export default defineProject({
   category: 'desktop',
   status: 'development',
   year: 2026,
-  featured: true,
   accent: '#3f8f5b',
   stack: [
     'Python',

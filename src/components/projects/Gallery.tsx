@@ -1,7 +1,8 @@
 import { Maximize2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Locale, ProjectImage } from '@/data/projects/types';
+import type { ProjectImage } from '@/data/projects/types';
+import type { Locale } from '@/i18n/locales';
 import { cn } from '@/lib/cn';
 import { asset } from '@/lib/seo';
 
@@ -71,7 +72,7 @@ export function Gallery({ images, locale }: GalleryProps) {
               alt={active.alt[locale]}
               className={cn(
                 'max-h-[85dvh] w-auto rounded-xl object-contain shadow-2xl',
-                active.variant === 'mobile' ? 'mx-auto' : '',
+                active.variant === 'mobile' && 'mx-auto',
               )}
             />
             <figcaption className="mt-3 text-center text-sm text-white/80">

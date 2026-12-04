@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   CATEGORIES,
-  LOCALES,
   STATUSES,
   adjacentProjects,
   filterProjects,
@@ -9,6 +8,7 @@ import {
   projects,
   usedCategories,
 } from '@/data/projects';
+import { LOCALES } from '@/i18n/locales';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 

@@ -33,19 +33,25 @@ Na primeira execução dos testes ponta a ponta: `npx playwright install chromiu
 
 ```
 src/
-  config/site.ts           marca, responsável, URL, e-mail, WhatsApp, GitHub, LinkedIn
+  config/
+    site.ts                marca, responsável, CPF/CNPJ, cidade, URL e canais de contato
+    legal.ts               documentos legais publicados e seus endereços
   data/projects/           catálogo: um arquivo por projeto + index.ts (ordem e consultas)
-  i18n/locales/<idioma>/   common, home, projects, privacy (pt-BR, en, es)
-  components/layout/       cabeçalho, rodapé, seletor de idioma e de tema
-  components/ui/           botões, selos de status, tags, links externos, animação de entrada, grade interativa
-  components/projects/     card que vira (faixa na frente, tela no verso), capa, filtros, galeria e vídeo
-  sections/home/           Hero, Projetos, Especialidades, Sobre, Contato
-  pages/                   Home, CaseStudy (/projetos/:slug), Privacy (/privacidade), NotFound
+  i18n/
+    locales.ts             idiomas suportados
+    resources.ts           traduções e opções comuns ao app e ao pós-build
+    index.ts               detecção e troca de idioma no navegador
+    locales/<idioma>/      common, home, projects, legal (pt-BR, en, es)
+  components/layout/       cabeçalho, rodapé, seletores de idioma e de tema
+  components/ui/           botões, ícones de canal, selos, links externos, animação de entrada, grade
+  components/projects/     card que vira (faixa na frente, tela no verso), capa, filtros, galeria, vídeo
+  sections/home/           Hero, Projetos, Serviços, Sobre, Contato
+  pages/                   Home, CaseStudy (/projetos/:slug), Legal (/privacidade, /termos, /cookies), NotFound
   hooks/                   idioma atual, tema, meta tags
-  lib/                     contato (WhatsApp/e-mail), SEO, tema
+  lib/                     contato, SEO (meta tags compartilhadas com o pós-build), tema, curva de animação
 scripts/prerender.ts       HTML por rota com meta tags, 404.html, sitemap.xml e robots.txt
-tests/unit/                dados, traduções, contato, componentes
-tests/e2e/                 idioma, tema, filtros, estudo de caso, links, privacidade e SEO
+tests/unit/                dados, traduções, contato, SEO, componentes
+tests/e2e/                 idioma, tema, filtros, cards, estudo de caso, documentos legais, links e SEO
 ```
 
 Decisões principais:
@@ -53,7 +59,8 @@ Decisões principais:
 - **Orientado a dados.** Seções, filtros, contadores e o sitemap são derivados de `src/data/projects`. Uma categoria só aparece no filtro quando existe projeto nela.
 - **Textos fora do código.** Todo texto da interface fica em `src/i18n/locales`. Os testes garantem que os três idiomas têm as mesmas chaves e nenhum texto vazio. O idioma é detectado pelo navegador, guardado no `localStorage` e trocado sem recarregar a página.
 - **SEO em site estático.** Depois do `vite build`, `scripts/prerender.ts` grava `projetos/<slug>.html` e `privacidade.html` com título, descrição, Open Graph e Twitter Cards próprios, porque WhatsApp e LinkedIn não executam JavaScript. Como o GitHub Pages serve `/projetos/rebanho` a partir de `projetos/rebanho.html`, recarregar uma página interna não dá 404. Rotas desconhecidas caem no `404.html`, que carrega o app e mostra a página de não encontrado.
-- **Privacidade.** Não há cookies, analytics nem requisições a terceiros: fontes e imagens são servidas pelo próprio site. O `localStorage` guarda apenas `theme` e `lang`. Um teste ponta a ponta verifica isso.
+- **Privacidade.** Não há cookies, analytics nem requisições a terceiros: fontes e imagens são servidas pelo próprio site. O `localStorage` guarda apenas `theme` e `lang`. Um teste ponta a ponta percorre todas as páginas e confirma que nenhum cookie é gravado e nenhuma requisição sai do domínio.
+- **Uma fonte para as meta tags.** `lib/seo.ts` monta título, Open Graph e Twitter Cards; o navegador (`useDocumentMeta`) e o pós-build (`prerender.ts`) usam a mesma função, e o pós-build resolve os textos com o mesmo i18next do app.
 - **Contato.** Os botões usam o melhor canal configurado em `site.ts`: WhatsApp com mensagem preenchida, depois e-mail, depois GitHub. Canais vazios não aparecem.
 - **Linguagem simples.** Os textos visíveis são escritos para o público leigo. Tecnologias, estrutura e repositório ficam recolhidos em "Detalhes técnicos" no fim de cada projeto.
 - **Desempenho.** Páginas internas e recursos de animação carregam sob demanda, e as dependências ficam em chunks separados para cache. As animações respeitam `prefers-reduced-motion`.
@@ -67,9 +74,24 @@ email: 'contato@seudominio.com.br',
 whatsapp: '5569999999999',   // só dígitos, com DDI e DDD
 linkedin: 'https://www.linkedin.com/in/seu-perfil',
 available: true,             // selo "Disponível para novos projetos"
+document: '00.000.000/0001-00', // CPF ou CNPJ exibido nos documentos legais
+city: 'Ji-Paraná/RO',
+legalUpdatedAt: '2026-12-04', // data da última revisão dos documentos legais
 ```
 
 Slogan, bio e demais textos ficam em `src/i18n/locales/<idioma>/common.json` e `home.json`.
+
+## Documentos legais
+
+| Página                  | Endereço       | Conteúdo                                                                                                                                                    |
+| ----------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Política de Privacidade | `/privacidade` | controlador, dados tratados, bases legais (LGPD art. 7º), compartilhamento, transferência internacional, retenção, segurança, direitos do titular (art. 18) |
+| Termos de Uso           | `/termos`      | natureza informativa do site, uso permitido, propriedade intelectual, links de terceiros, responsabilidade, foro                                            |
+| Política de Cookies     | `/cookies`     | ausência de cookies, tabela do que fica no `localStorage`, como apagar                                                                                      |
+
+Os textos ficam em `src/i18n/locales/<idioma>/legal.json`; a versão em português é a oficial. A tela é única (`pages/Legal.tsx`) e lê seções com parágrafos, listas, tabelas e links. Para publicar um novo documento, inclua-o em `src/config/legal.ts` e nos três `legal.json`: rota, rodapé, pré-renderização e sitemap são gerados a partir dessa lista.
+
+Ao mudar o tratamento de dados (formulário, analytics, vídeo incorporado, chat), atualize os documentos e `legalUpdatedAt` em `site.ts`. Conteúdo incorporado de terceiros, como vídeos do YouTube, grava cookies: use o domínio `youtube-nocookie.com` e descreva-o na Política de Cookies.
 
 ## Adicionar um projeto (menos de 2 minutos)
 

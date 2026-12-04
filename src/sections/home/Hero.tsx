@@ -8,8 +8,14 @@ import { buttonClasses } from '@/components/ui/button';
 import { InteractiveGrid } from '@/components/ui/InteractiveGrid';
 import { site } from '@/config/site';
 import { cn } from '@/lib/cn';
+import { EASE_SMOOTH } from '@/lib/easing';
 
-const ease = [0.22, 1, 0.36, 1] as const;
+/** Entrada em sequência dos elementos do topo: sobe e aparece, cada um um pouco depois do anterior. */
+const enter = (delay: number) => ({
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.55, delay, ease: EASE_SMOOTH },
+});
 
 export function Hero() {
   const { t } = useTranslation(['home', 'common']);
@@ -27,9 +33,7 @@ export function Hero() {
 
       <Container>
         <m.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease }}
+          {...enter(0)}
           className="border-line bg-surface/80 text-muted inline-flex items-center gap-2.5 rounded-full border py-1.5 pr-4 pl-3 text-xs font-medium backdrop-blur"
         >
           <span className="relative flex size-2">
@@ -49,9 +53,7 @@ export function Hero() {
         </m.div>
 
         <m.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.05, ease }}
+          {...enter(0.05)}
           className="text-subtle mt-8 font-mono text-xs tracking-widest uppercase"
         >
           {t('hero.eyebrow')}
@@ -59,9 +61,7 @@ export function Hero() {
 
         <m.h1
           id="hero-title"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease }}
+          {...enter(0.1)}
           className="mt-4 max-w-4xl text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl"
         >
           {t('hero.titleStart')}{' '}
@@ -71,21 +71,11 @@ export function Hero() {
           {t('hero.titleEnd')}
         </m.h1>
 
-        <m.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.18, ease }}
-          className="text-muted mt-6 max-w-2xl text-lg text-pretty sm:text-xl"
-        >
+        <m.p {...enter(0.18)} className="text-muted mt-6 max-w-2xl text-lg text-pretty sm:text-xl">
           {t('hero.subtitle')}
         </m.p>
 
-        <m.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.26, ease }}
-          className="mt-10 flex flex-wrap items-center gap-3"
-        >
+        <m.div {...enter(0.26)} className="mt-10 flex flex-wrap items-center gap-3">
           <ContactButton
             label={t('common:cta.startProject')}
             message={t('common:cta.contactMessage')}

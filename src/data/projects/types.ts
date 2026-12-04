@@ -1,5 +1,4 @@
-export const LOCALES = ['pt-BR', 'en', 'es'] as const;
-export type Locale = (typeof LOCALES)[number];
+import type { Locale } from '@/i18n/locales';
 
 export const CATEGORIES = ['ai-automation', 'saas', 'desktop', 'mobile', 'web'] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -47,7 +46,6 @@ export interface Project {
   category: Category;
   status: Status;
   year: number;
-  featured?: boolean;
   /** Cor de destaque da capa gerada quando não há imagem. */
   accent: string;
   stack: string[];

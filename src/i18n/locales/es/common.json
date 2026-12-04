@@ -1,13 +1,12 @@
 {
   "brand": {
-    "tagline": "Ingeniería de software para negocios reales",
-    "role": "Estudio de ingeniería de software"
+    "tagline": "Sitios, sistemas y programas a medida para tu negocio"
   },
   "nav": {
     "label": "Navegación principal",
     "home": "Inicio",
     "projects": "Proyectos",
-    "expertise": "Servicios",
+    "services": "Servicios",
     "about": "Sobre mí",
     "contact": "Contacto"
   },
@@ -46,9 +45,9 @@
   },
   "footer": {
     "rights": "© {{year}} {{brand}}. Todos los derechos reservados.",
-    "privacy": "Política de Privacidad",
     "backToTop": "Volver arriba",
-    "externalHint": "se abre en una pestaña nueva"
+    "externalHint": "se abre en una pestaña nueva",
+    "legal": "Documentos legales"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -56,10 +55,7 @@
     "back": "Volver al inicio"
   },
   "meta": {
-    "homeTitle": "{{brand}} · Ingeniería de software para negocios reales",
-    "homeDescription": "Sistemas de gestión, aplicaciones de escritorio, sitios web y automatizaciones construidos con arquitectura limpia, pruebas automatizadas y entrega continua.",
-    "privacyTitle": "Política de Privacidad · {{brand}}",
-    "privacyDescription": "Cómo este sitio trata los datos personales, de acuerdo con la LGPD de Brasil.",
-    "notFoundTitle": "Página no encontrada · {{brand}}"
+    "homeTitle": "{{brand}} · Sitios, sistemas y programas a medida",
+    "homeDescription": "Sitios web, sistemas de gestión y programas de computadora a medida, desde el primer boceto hasta que está en línea y funcionando."
   }
 }

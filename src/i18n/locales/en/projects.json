@@ -29,7 +29,6 @@
   },
   "card": {
     "viewCase": "View project",
-    "coverAlt": "{{title}} project cover",
     "flip": "See inside",
     "inside": "Inside the project"
   },

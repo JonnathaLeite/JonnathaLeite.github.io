@@ -144,21 +144,43 @@ test.describe('segurança, privacidade e SEO', () => {
     page.on('request', (request) => {
       if (!request.url().startsWith('http://localhost')) external.push(request.url());
     });
-    await page.goto('/');
-    await page.goto('/projetos/recopa');
-    await page.waitForLoadState('networkidle');
+    for (const path of ['/', '/projetos/recopa', '/privacidade', '/termos', '/cookies']) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+    }
     expect(external).toEqual([]);
     expect(await context.cookies()).toEqual([]);
   });
 
-  test('política de privacidade está acessível pelo rodapé', async ({ page }) => {
-    await page.goto('/');
-    await page
-      .getByRole('contentinfo')
-      .getByRole('link', { name: 'Política de Privacidade' })
-      .click();
-    await expect(page.locator('h1')).toHaveText('Política de Privacidade');
-    await expect(page.getByText('LGPD').first()).toBeVisible();
+  for (const [name, path] of [
+    ['Política de Privacidade', '/privacidade'],
+    ['Termos de Uso', '/termos'],
+    ['Política de Cookies', '/cookies'],
+  ] as const) {
+    test(`${name} abre pelo rodapé e funciona ao recarregar`, async ({ page }) => {
+      await page.goto('/');
+      await page.getByRole('contentinfo').getByRole('link', { name }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(page.locator('h1')).toHaveText(name);
+      await expect(page).toHaveTitle(`${name} · ${site.name}`);
+      await page.reload();
+      await expect(page.locator('h1')).toHaveText(name);
+      await expect(page.getByText(site.email).first()).toBeVisible();
+    });
+  }
+
+  test('documentos legais trocam de idioma e ligam entre si', async ({ page }) => {
+    await page.goto('/cookies');
+    await expect(
+      page.getByRole('cell', { name: 'Lembrar se você escolheu o modo claro ou escuro' }),
+    ).toBeVisible();
+    await page.getByRole('link', { name: 'Política de Privacidade' }).first().click();
+    await expect(page).toHaveURL(/\/privacidade$/);
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(page.locator('h1')).toHaveText('Privacy Policy');
+    await expect(
+      page.getByText('The Portuguese version is the official one', { exact: false }),
+    ).toBeVisible();
   });
 
   test('páginas pré-renderizadas têm meta tags próprias', async ({ request }) => {
@@ -170,6 +192,11 @@ test.describe('segurança, privacidade e SEO', () => {
     expect(html).toContain('twitter:card');
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain('/projetos/rebanho</loc>');
+    for (const path of ['/privacidade', '/termos', '/cookies'])
+      expect(sitemap).toContain(`${path}</loc>`);
+    const cookies = await (await request.get('/cookies.html')).text();
+    expect(cookies).toContain(`<title>Política de Cookies · ${site.name}</title>`);
+    expect(cookies.match(/<meta name="description"/g)).toHaveLength(1);
     const robots = await (await request.get('/robots.txt')).text();
     expect(robots).toContain('Sitemap:');
   });
