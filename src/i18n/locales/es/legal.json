@@ -77,7 +77,7 @@
             "No vendemos ni alquilamos datos personales. Solo se comparten en estas situaciones:"
           ],
           "list": [
-            "Proveedores que hacen posible el sitio y el contacto: Hostinger, que aloja el sitio; Google, que presta el servicio de correo; y WhatsApp (Meta), cuando eliges ese canal. Cada uno trata los datos según su propia política de privacidad.",
+            "Proveedores que hacen posible el sitio y el contacto: Hostinger, que aloja el sitio y presta el servicio de correo; y WhatsApp (Meta), cuando eliges ese canal. Cada uno trata los datos según su propia política de privacidad.",
             "Profesionales de contabilidad y asesoría jurídica, cuando sea necesario para cumplir obligaciones legales relacionadas con un contrato.",
             "Autoridades públicas, cuando exista obligación legal, regulatoria u orden judicial."
           ],
@@ -85,10 +85,6 @@
             {
               "label": "Política de privacidad de Hostinger",
               "href": "https://www.hostinger.com/legal/privacy-policy"
-            },
-            {
-              "label": "Política de privacidad de Google",
-              "href": "https://policies.google.com/privacy?hl=es"
             }
           ]
         },

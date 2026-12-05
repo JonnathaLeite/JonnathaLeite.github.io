@@ -75,7 +75,7 @@
           "title": "4. Who data may be shared with",
           "body": ["We do not sell or rent personal data. It is only shared in these situations:"],
           "list": [
-            "Providers that make the website and contact possible: Hostinger, which hosts the website; Google, which provides the email service; and WhatsApp (Meta), when you choose that channel. Each one processes data under its own privacy policy.",
+            "Providers that make the website and contact possible: Hostinger, which hosts the website and provides the email service; and WhatsApp (Meta), when you choose that channel. Each one processes data under its own privacy policy.",
             "Accounting and legal advisors, when needed to meet legal obligations related to a contract.",
             "Public authorities, when required by law, regulation or court order."
           ],
@@ -83,10 +83,6 @@
             {
               "label": "Hostinger Privacy Policy",
               "href": "https://www.hostinger.com/legal/privacy-policy"
-            },
-            {
-              "label": "Google Privacy Policy",
-              "href": "https://policies.google.com/privacy?hl=en"
             }
           ]
         },
