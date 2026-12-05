@@ -11,6 +11,14 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
+/**
+ * Link da demonstração, liberado só quando o projeto está finalizado (status "production").
+ * Enquanto estiver em MVP ou desenvolvimento, o botão "Ver demonstração" fica oculto.
+ */
+export function demoUrl(project: Project): string | undefined {
+  return project.status === 'production' ? project.links.demo : undefined;
+}
+
 /** Categorias com pelo menos um projeto, na ordem definida em CATEGORIES. */
 export function usedCategories(list: Project[] = projects): Category[] {
   return CATEGORIES.filter((category) => list.some((project) => project.category === category));
