@@ -13,7 +13,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Tag } from '@/components/ui/Tag';
 import { buttonClasses } from '@/components/ui/button';
-import { adjacentProjects, demoUrl, getProject } from '@/data/projects';
+import { adjacentProjects, demoUrl, getProject, repoUrl } from '@/data/projects';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useLocale } from '@/hooks/useLocale';
 import { pageTitle } from '@/lib/seo';
@@ -55,6 +55,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
   const project = getProject(slug)!;
   const content = project.content[locale];
   const demo = demoUrl(project);
+  const repo = repoUrl(project);
   const { previous, next } = adjacentProjects(slug);
 
   useDocumentMeta({
@@ -251,11 +252,8 @@ function CaseStudyContent({ slug }: { slug: string }) {
                 </ul>
               </TechBlock>
               <div className="flex flex-wrap items-center gap-3">
-                {project.links.repo ? (
-                  <ExternalLink
-                    href={project.links.repo}
-                    className={buttonClasses('secondary', 'sm')}
-                  >
+                {repo ? (
+                  <ExternalLink href={repo} className={buttonClasses('secondary', 'sm')}>
                     <GitHubIcon size={16} />
                     {t('case.repo')}
                   </ExternalLink>

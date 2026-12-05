@@ -19,6 +19,14 @@ export function demoUrl(project: Project): string | undefined {
   return project.status === 'production' ? project.links.demo : undefined;
 }
 
+/**
+ * Link do código-fonte, com a mesma regra da demonstração: só aparece com o projeto finalizado.
+ * Antes disso a página mostra "Código-fonte privado".
+ */
+export function repoUrl(project: Project): string | undefined {
+  return project.status === 'production' ? project.links.repo : undefined;
+}
+
 /** Categorias com pelo menos um projeto, na ordem definida em CATEGORIES. */
 export function usedCategories(list: Project[] = projects): Category[] {
   return CATEGORIES.filter((category) => list.some((project) => project.category === category));
