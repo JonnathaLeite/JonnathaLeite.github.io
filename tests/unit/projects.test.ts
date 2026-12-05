@@ -3,6 +3,7 @@ import {
   CATEGORIES,
   STATUSES,
   adjacentProjects,
+  demoUrl,
   filterProjects,
   getProject,
   projects,
@@ -104,5 +105,18 @@ describe('consultas', () => {
     const { previous, next } = adjacentProjects(projects[0]!.slug);
     expect(previous?.slug).toBe(projects.at(-1)!.slug);
     expect(next?.slug).toBe(projects[1]!.slug);
+  });
+});
+
+describe('demonstração', () => {
+  const finished = { ...getProject('fernandes-sa')!, status: 'production' as const };
+
+  it('fica oculta enquanto o projeto não está finalizado', () => {
+    expect(demoUrl({ ...finished, status: 'mvp' })).toBeUndefined();
+    expect(demoUrl({ ...finished, status: 'development' })).toBeUndefined();
+  });
+
+  it('é liberada quando o projeto está finalizado', () => {
+    expect(demoUrl(finished)).toBe(finished.links.demo);
   });
 });

@@ -13,7 +13,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Tag } from '@/components/ui/Tag';
 import { buttonClasses } from '@/components/ui/button';
-import { adjacentProjects, getProject } from '@/data/projects';
+import { adjacentProjects, demoUrl, getProject } from '@/data/projects';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useLocale } from '@/hooks/useLocale';
 import { pageTitle } from '@/lib/seo';
@@ -54,6 +54,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
   const locale = useLocale();
   const project = getProject(slug)!;
   const content = project.content[locale];
+  const demo = demoUrl(project);
   const { previous, next } = adjacentProjects(slug);
 
   useDocumentMeta({
@@ -127,8 +128,8 @@ function CaseStudyContent({ slug }: { slug: string }) {
             message={similarMessage}
             subject={similarSubject}
           />
-          {project.links.demo && (
-            <ExternalLink href={project.links.demo} className={buttonClasses('secondary')}>
+          {demo && (
+            <ExternalLink href={demo} className={buttonClasses('secondary')}>
               {t('case.viewDemo')}
               <ArrowUpRight size={16} aria-hidden />
             </ExternalLink>
