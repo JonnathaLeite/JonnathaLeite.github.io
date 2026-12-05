@@ -39,7 +39,7 @@ export const site: SiteConfig = {
   wordmark: ['JL Inovações', 'Tecnológicas'],
   url: 'https://jlinovatec.com.br',
   basePath: '/',
-  email: 'leite.jonnatha@gmail.com',
+  email: 'contato@jlinovatec.com.br',
   whatsapp: '',
   github: 'https://github.com/JonnathaLeite',
   linkedin: '',
@@ -47,5 +47,5 @@ export const site: SiteConfig = {
   defaultLocale: 'pt-BR',
   document: '',
   city: '',
-  legalUpdatedAt: '2026-12-04',
+  legalUpdatedAt: '2026-12-05',
 };
