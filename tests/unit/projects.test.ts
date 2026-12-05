@@ -6,6 +6,7 @@ import {
   demoUrl,
   filterProjects,
   getProject,
+  repoUrl,
   projects,
   usedCategories,
 } from '@/data/projects';
@@ -118,5 +119,18 @@ describe('demonstração', () => {
 
   it('é liberada quando o projeto está finalizado', () => {
     expect(demoUrl(finished)).toBe(finished.links.demo);
+  });
+});
+
+describe('código-fonte', () => {
+  const finished = { ...getProject('recopa')!, status: 'production' as const };
+
+  it('fica oculto enquanto o projeto não está finalizado', () => {
+    expect(repoUrl({ ...finished, status: 'mvp' })).toBeUndefined();
+    expect(repoUrl({ ...finished, status: 'development' })).toBeUndefined();
+  });
+
+  it('é liberado quando o projeto está finalizado', () => {
+    expect(repoUrl(finished)).toBe(finished.links.repo);
   });
 });
