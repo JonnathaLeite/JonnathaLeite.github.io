@@ -59,17 +59,21 @@ test.describe('vitrine de projetos', () => {
   test('filtra por categoria e por busca', async ({ page }) => {
     await page.goto('/');
     const cards = page.getByTestId('project-card');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
 
     const filters = page.getByRole('group', { name: 'Filtrar por categoria' });
     await filters.getByRole('button', { name: 'Sites' }).click();
-    await expect(cards).toHaveCount(2);
-    await expect(page.getByTestId('results-count')).toHaveText('2 projetos');
+    await expect(cards).toHaveCount(3);
+    await expect(page.getByTestId('results-count')).toHaveText('3 projetos');
 
     await filters.getByRole('button', { name: 'Todos' }).click();
     await page.getByRole('searchbox', { name: 'Buscar projetos' }).fill('wordpress');
     await expect(cards).toHaveCount(1);
     await expect(cards.first()).toHaveAttribute('data-slug', 'fernandes-sa');
+
+    await page.getByRole('searchbox', { name: 'Buscar projetos' }).fill('médica');
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toHaveAttribute('data-slug', 'luana-vian');
   });
 
   test('card mostra a faixa na frente e vira para mostrar a tela', async ({ page }) => {

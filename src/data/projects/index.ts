@@ -1,11 +1,12 @@
 import fernandesSa from './fernandes-sa';
+import luanaVian from './luana-vian';
 import rebanho from './rebanho';
 import recopa from './recopa';
 import type { Locale } from '@/i18n/locales';
 import { CATEGORIES, type Category, type Project } from './types';
 
 /** Ordem de exibição na vitrine. Para publicar um projeto novo, importe o arquivo e inclua-o aqui. */
-export const projects: Project[] = [rebanho, recopa, fernandesSa];
+export const projects: Project[] = [luanaVian, rebanho, recopa, fernandesSa];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
