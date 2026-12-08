@@ -1,0 +1,5 @@
+# Encontrou uma falha de segurança neste site? Avise por e-mail, sem divulgar antes da correção.
+Contact: mailto:contato@jlinovatec.com.br
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: pt, en, es
+Canonical: https://jlinovatec.com.br/.well-known/security.txt
