@@ -32,3 +32,29 @@ describe('configuração de segurança do servidor', () => {
     for (const tag of scripts) expect(tag).toMatch(/\ssrc=/);
   });
 });
+
+describe('cadeia de publicação', () => {
+  it('fixa cada automação do GitHub numa versão exata (hash do commit)', () => {
+    const workflow = read('.github/workflows/deploy.yml');
+    const uses = [...workflow.matchAll(/uses:\s*(\S+)/g)].map((match) => match[1]);
+    expect(uses.length).toBeGreaterThan(0);
+    uses.forEach((ref) => expect(ref).toMatch(/@[0-9a-f]{40}$/));
+  });
+
+  it('tem Dependabot para pacotes e automações', () => {
+    const config = read('.github/dependabot.yml');
+    expect(config).toContain('package-ecosystem: npm');
+    expect(config).toContain('package-ecosystem: github-actions');
+  });
+});
+
+describe('security.txt', () => {
+  const text = read('public/.well-known/security.txt');
+
+  it('informa um contato e ainda está válido', () => {
+    expect(text).toMatch(/^Contact: mailto:\S+@\S+$/m);
+    const expires = text.match(/^Expires: (\S+)$/m)?.[1];
+    expect(expires).toBeDefined();
+    expect(new Date(expires!).getTime()).toBeGreaterThan(Date.now());
+  });
+});
