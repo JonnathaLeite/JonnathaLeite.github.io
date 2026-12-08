@@ -11,9 +11,6 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
     trace: 'off',
-    // O robô 3D do topo pesa no processador; os testes gerais rodam sem ele.
-    // Ele tem testes próprios em robot.spec.ts.
-    reducedMotion: 'reduce',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {

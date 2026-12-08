@@ -16,8 +16,6 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {
-    "@splinetool/react-spline": "^4.2.0",
-    "@splinetool/runtime": "^2.0.230",
     "i18next": "^27.2.10",
     "i18next-browser-languagedetector": "^8.3.1",
     "lucide-react": "^1.87.0",

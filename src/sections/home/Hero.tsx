@@ -9,7 +9,6 @@ import { InteractiveGrid } from '@/components/ui/InteractiveGrid';
 import { site } from '@/config/site';
 import { cn } from '@/lib/cn';
 import { EASE_SMOOTH } from '@/lib/easing';
-import { HeroRobot } from './HeroRobot';
 
 /** Entrada em sequência dos elementos do topo: sobe e aparece, cada um um pouco depois do anterior. */
 const enter = (delay: number) => ({
@@ -31,8 +30,6 @@ export function Hero() {
         aria-hidden
         className="bg-accent/15 pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[960px] -translate-x-1/2 rounded-full blur-3xl"
       />
-
-      <HeroRobot />
 
       <Container>
         <m.div
@@ -74,10 +71,7 @@ export function Hero() {
           {t('hero.titleEnd')}
         </m.h1>
 
-        <m.p
-          {...enter(0.18)}
-          className="text-muted mt-6 max-w-2xl text-lg text-pretty sm:text-xl lg:max-w-xl"
-        >
+        <m.p {...enter(0.18)} className="text-muted mt-6 max-w-2xl text-lg text-pretty sm:text-xl">
           {t('hero.subtitle')}
         </m.p>
 

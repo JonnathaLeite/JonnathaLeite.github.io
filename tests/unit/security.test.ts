@@ -12,12 +12,7 @@ describe('configuração de segurança do servidor', () => {
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("script-src 'self'");
     expect(csp).toContain("frame-ancestors 'none'");
-    expect(csp).not.toMatch(/'unsafe-(inline|eval)'/);
-  });
-
-  it("libera só WebAssembly ('wasm-unsafe-eval') para o robô 3D, sem eval de JavaScript", () => {
-    expect(csp).toContain("script-src 'self' 'wasm-unsafe-eval'");
-    expect(csp).toContain("worker-src 'self' blob:");
+    expect(csp).not.toMatch(/unsafe-(inline|eval)/);
   });
 
   it('bloqueia a pasta .git e resolve endereços sem extensão', () => {
