@@ -1,0 +1,26 @@
+# JL Inovações Tecnológicas
+
+> Sites, sistemas de gestão e programas para computador feitos sob medida, do primeiro rascunho até estar no ar e funcionando.
+
+Empresa de Jonnatha Leite. Atende todo o Brasil, em português, inglês e espanhol.
+Contato: contato@jlinovatec.com.br
+
+## Serviços
+
+- Sistemas de gestão
+- Programas que funcionam sem internet
+- Sites profissionais
+- Automação de tarefas
+
+## Projetos
+
+- [Dra. Luana Vian](https://jlinovatec.com.br/projetos/luana-vian): Landing page de uma médica com atendimento on-line voltado à saúde integral da mulher.
+- [Rebanho](https://jlinovatec.com.br/projetos/rebanho): Programa para controlar o gado de corte e de leite da fazenda, que funciona mesmo sem internet.
+- [Recopa](https://jlinovatec.com.br/projetos/recopa): Site de um petshop e hospital veterinário 24 horas, com loja de produtos, planos de banho e pedidos pelo WhatsApp.
+- [Fernandes & Sá Advocacia](https://jlinovatec.com.br/projetos/fernandes-sa): Site e blog de um escritório especializado em aposentadorias e benefícios do INSS.
+
+## Documentos
+
+- [Política de Privacidade](https://jlinovatec.com.br/privacidade)
+- [Termos de Uso](https://jlinovatec.com.br/termos)
+- [Política de Cookies](https://jlinovatec.com.br/cookies)

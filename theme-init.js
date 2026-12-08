@@ -4,8 +4,10 @@
  * As chaves 'theme' e 'lang' são as mesmas de src/lib/theme.ts e src/i18n/index.ts.
  */
 (function () {
+  const root = document.documentElement;
+  // Com JavaScript ativo o React monta a página; a cópia estática do HTML fica só para robôs e leitores sem JS.
+  root.classList.add('js');
   try {
-    const root = document.documentElement;
     const stored = localStorage.getItem('theme');
     const dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (dark) root.classList.add('dark');
