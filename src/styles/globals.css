@@ -50,6 +50,11 @@
 }
 
 @layer base {
+  /* Cópia estática do HTML (para robôs): com JavaScript ativo o React a substitui, sem piscar. */
+  .js #root[data-prerendered] {
+    visibility: hidden;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;

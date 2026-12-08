@@ -10,7 +10,12 @@ import { router } from './router';
 
 initTheme();
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+// A cópia estática gerada na publicação (scripts/prerender.ts) dá lugar à página interativa.
+container.replaceChildren();
+container.removeAttribute('data-prerendered');
+
+createRoot(container).render(
   <StrictMode>
     <RouterProvider router={router} />
   </StrictMode>,

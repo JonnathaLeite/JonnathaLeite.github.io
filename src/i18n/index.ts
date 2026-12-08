@@ -31,6 +31,7 @@ void i18n
   });
 
 function syncDocumentLanguage(language: string) {
+  if (typeof document === 'undefined') return; // geração das páginas estáticas
   document.documentElement.lang = toLocale(language);
 }
 
