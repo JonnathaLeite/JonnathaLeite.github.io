@@ -23,24 +23,3 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.log
-
-# Configurações locais de assistentes e agentes
-.claude/
-CLAUDE.md
-CLAUDE.local.md
-AGENTS.md
-GEMINI.md
-.gemini/
-.cursor/
-.cursorrules
-.cursorignore
-.windsurf/
-.windsurfrules
-.codeium/
-.aider*
-.continue/
-.copilot/
-.github/copilot-instructions.md
-.clinerules
-.roo/
-.kiro/
