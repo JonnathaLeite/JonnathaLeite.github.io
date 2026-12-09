@@ -5,7 +5,7 @@ const base = 'images/projects/rebanho';
 export default defineProject({
   slug: 'rebanho',
   category: 'desktop',
-  status: 'development',
+  status: 'production',
   year: 2026,
   accent: '#3f8f5b',
   stack: [

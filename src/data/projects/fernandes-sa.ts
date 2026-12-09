@@ -5,7 +5,7 @@ const base = 'images/projects/fernandes-sa';
 export default defineProject({
   slug: 'fernandes-sa',
   category: 'web',
-  status: 'mvp',
+  status: 'production',
   year: 2026,
   accent: '#6e2a35',
   stack: [
