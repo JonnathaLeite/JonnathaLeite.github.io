@@ -41,7 +41,7 @@ export const site: SiteConfig = {
   basePath: '/',
   email: 'contato@jlinovatec.com.br',
   whatsapp: '',
-  github: 'https://github.com/JonnathaLeite',
+  github: '',
   linkedin: '',
   available: true,
   defaultLocale: 'pt-BR',

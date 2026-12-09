@@ -9,9 +9,7 @@ export default defineProject({
   year: 2026,
   accent: '#f2b705',
   stack: ['HTML', 'CSS', 'JavaScript', 'Google Sheets', 'SVG', 'Python', 'Playwright'],
-  links: {
-    repo: 'https://github.com/JonnathaLeite/recopa-esboco',
-  },
+  links: {},
   media: {
     cover: {
       src: `${base}/index-desktop.webp`,

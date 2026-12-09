@@ -25,7 +25,6 @@ export default defineProject({
   ],
   links: {
     demo: 'https://jonnathaleite.github.io/fernandes-sa-esboco/',
-    repo: 'https://github.com/JonnathaLeite/fernandes-sa-esboco',
   },
   media: {
     cover: {

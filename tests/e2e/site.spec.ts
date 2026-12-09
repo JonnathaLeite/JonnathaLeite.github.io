@@ -145,17 +145,19 @@ test.describe('vitrine de projetos', () => {
 
 test.describe('segurança, privacidade e SEO', () => {
   test('todo link externo abre em nova aba com noopener noreferrer', async ({ page }) => {
+    let total = 0;
     for (const path of ['/', '/projetos/fernandes-sa', '/privacidade']) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
       const external = page.locator('a[href^="http"]');
       const count = await external.count();
-      expect(count).toBeGreaterThan(0);
+      total += count;
       for (let i = 0; i < count; i++) {
         await expect(external.nth(i)).toHaveAttribute('target', '_blank');
         await expect(external.nth(i)).toHaveAttribute('rel', 'noopener noreferrer');
       }
     }
+    expect(total).toBeGreaterThan(0);
   });
 
   test('não faz requisições a terceiros nem grava cookies', async ({ page, context }) => {

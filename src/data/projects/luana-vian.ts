@@ -11,7 +11,6 @@ export default defineProject({
   stack: ['HTML', 'CSS', 'JavaScript', 'SVG', 'Python', 'Playwright'],
   links: {
     demo: 'https://jonnathaleite.github.io/luana-vian-esboco/',
-    repo: 'https://github.com/JonnathaLeite/luana-vian-esboco',
   },
   media: {
     cover: {
