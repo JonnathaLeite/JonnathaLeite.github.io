@@ -24,7 +24,7 @@ export default defineProject({
     'GitHub Actions',
   ],
   links: {
-    demo: 'https://jonnathaleite.github.io/fernandes-sa-esboco/',
+    demo: 'https://fernandesesa.com.br/',
   },
   media: {
     cover: {
