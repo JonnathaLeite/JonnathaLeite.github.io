@@ -61,5 +61,11 @@
   "routeError": {
     "title": "This page could not be opened.",
     "reload": "Reload"
+  },
+  "privacyNotice": {
+    "label": "Privacy notice",
+    "text": "This website uses no cookies or trackers. It only keeps the theme and language you choose in your browser.",
+    "policy": "Cookie Policy",
+    "ok": "Got it"
   }
 }

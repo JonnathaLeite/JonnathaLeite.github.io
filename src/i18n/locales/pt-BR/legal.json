@@ -36,7 +36,7 @@
           "list": [
             "Navegação: o site não coleta dados pessoais por conta própria. Ele não tem formulários, login, comentários, cookies, pixels de publicidade nem ferramentas de análise de audiência.",
             "Registros técnicos da hospedagem: como qualquer servidor, o provedor de hospedagem (Hostinger, com servidor localizado no Brasil) pode registrar dados técnicos de acesso, como endereço IP, data, hora e navegador, para segurança e funcionamento do serviço. Esses registros não são usados pela {{brand}} para identificar visitantes.",
-            "Contato: se você nos chamar por e-mail, WhatsApp ou outro canal indicado no site, trataremos os dados que você mesmo enviar, como nome, telefone, e-mail, empresa e o conteúdo da mensagem.",
+            "Contato: se você nos escrever pelo e-mail indicado no site ou continuar a conversa por outro canal, como o WhatsApp, trataremos os dados que você mesmo enviar, como nome, telefone, e-mail, empresa e o conteúdo da mensagem.",
             "Preferências: o tema e o idioma escolhidos ficam guardados no seu próprio navegador, como descrito na Política de Cookies."
           ]
         },
@@ -77,7 +77,7 @@
             "Não vendemos nem alugamos dados pessoais. Eles só são compartilhados nestas situações:"
           ],
           "list": [
-            "Provedores que tornam o site e o contato possíveis: a Hostinger, que hospeda o site e fornece o serviço de e-mail; e o WhatsApp (Meta), quando você escolhe esse canal. Cada um trata os dados conforme a própria política de privacidade.",
+            "Provedores que tornam o site e o contato possíveis: a Hostinger, que hospeda o site e fornece o serviço de e-mail; e o WhatsApp (Meta), quando a conversa continua por esse canal. Cada um trata os dados conforme a própria política de privacidade.",
             "Profissionais de contabilidade e assessoria jurídica, quando necessário para cumprir obrigações legais ligadas a um contrato.",
             "Autoridades públicas, quando houver obrigação legal, regulatória ou ordem judicial."
           ],
@@ -200,7 +200,7 @@
         {
           "title": "4. Links e sites de terceiros",
           "body": [
-            "Alguns projetos têm links para demonstrações, repositórios ou sites de clientes. Esses endereços são de responsabilidade de seus titulares, podem mudar ou sair do ar sem aviso e seguem suas próprias políticas."
+            "Alguns projetos têm links para demonstrações ou sites de clientes. Esses endereços são de responsabilidade de seus titulares, podem mudar ou sair do ar sem aviso e seguem suas próprias políticas."
           ]
         },
         {
@@ -248,8 +248,8 @@
       "summary": [
         "Nenhum cookie é gravado, nem por este site nem por terceiros.",
         "Não há ferramentas de análise, publicidade, redes sociais incorporadas ou rastreadores.",
-        "Apenas duas preferências ficam no seu navegador: tema e idioma.",
-        "Por isso, o site não exibe aviso de consentimento de cookies."
+        "Apenas três preferências ficam no seu navegador: tema, idioma e se você já viu o aviso de privacidade.",
+        "Por isso, o site não pede consentimento: na primeira visita, mostra apenas um aviso informativo."
       ],
       "sections": [
         {
@@ -283,6 +283,12 @@
                 "Lembrar o idioma escolhido (português, inglês ou espanhol)",
                 "Até você apagar os dados do site",
                 "Preferência"
+              ],
+              [
+                "privacy-notice",
+                "Lembrar que você já viu o aviso de privacidade, para não mostrá-lo de novo",
+                "Até você apagar os dados do site",
+                "Preferência"
               ]
             ]
           },
@@ -293,7 +299,7 @@
         {
           "title": "4. Links para outros sites",
           "body": [
-            "Ao clicar em links para WhatsApp, e-mail, GitHub, LinkedIn ou sites de clientes, você sai deste site. A partir daí, valem as políticas de cookies e de privacidade desses serviços."
+            "Ao clicar em links de e-mail ou de sites de clientes, você sai deste site. A partir daí, valem as políticas de cookies e de privacidade desses serviços."
           ]
         },
         {

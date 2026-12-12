@@ -61,5 +61,11 @@
   "routeError": {
     "title": "Não foi possível abrir esta página.",
     "reload": "Recarregar"
+  },
+  "privacyNotice": {
+    "label": "Aviso de privacidade",
+    "text": "Este site não usa cookies nem rastreadores. Só guarda no seu navegador o tema e o idioma que você escolher.",
+    "policy": "Política de Cookies",
+    "ok": "Entendi"
   }
 }

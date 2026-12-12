@@ -222,3 +222,25 @@ test.describe('segurança, privacidade e SEO', () => {
     expect(robots).toContain('Sitemap:');
   });
 });
+
+test.describe('aviso de privacidade', () => {
+  test('aparece na primeira visita, leva à política e some depois de "Entendi"', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/');
+    const notice = page.getByRole('region', { name: 'Aviso de privacidade' });
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText('não usa cookies');
+    await expect(notice.getByRole('link', { name: 'Política de Cookies' })).toHaveAttribute(
+      'href',
+      '/cookies',
+    );
+
+    await notice.getByRole('button', { name: 'Entendi' }).click();
+    await expect(notice).toBeHidden();
+    await page.reload();
+    await expect(page.getByRole('region', { name: 'Aviso de privacidade' })).toHaveCount(0);
+    expect(await context.cookies()).toEqual([]);
+  });
+});

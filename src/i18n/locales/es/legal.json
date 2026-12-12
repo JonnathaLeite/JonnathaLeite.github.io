@@ -36,7 +36,7 @@
           "list": [
             "Navegación: el sitio no recopila datos personales por su cuenta. No tiene formularios, inicio de sesión, comentarios, cookies, píxeles publicitarios ni herramientas de análisis de audiencia.",
             "Registros técnicos del alojamiento: como cualquier servidor, el proveedor de alojamiento (Hostinger, con servidor ubicado en Brasil) puede registrar datos técnicos de acceso, como dirección IP, fecha, hora y navegador, para la seguridad y el funcionamiento del servicio. {{brand}} no usa esos registros para identificar a los visitantes.",
-            "Contacto: si nos escribes por correo, WhatsApp u otro canal indicado en el sitio, trataremos los datos que tú mismo envíes, como nombre, teléfono, correo, empresa y el contenido del mensaje.",
+            "Contacto: si nos escribes al correo indicado en el sitio o continúas la conversación por otro canal, como WhatsApp, trataremos los datos que tú mismo envíes, como nombre, teléfono, correo, empresa y el contenido del mensaje.",
             "Preferencias: el tema y el idioma elegidos quedan guardados en tu propio navegador, como se describe en la Política de Cookies."
           ]
         },
@@ -77,7 +77,7 @@
             "No vendemos ni alquilamos datos personales. Solo se comparten en estas situaciones:"
           ],
           "list": [
-            "Proveedores que hacen posible el sitio y el contacto: Hostinger, que aloja el sitio y presta el servicio de correo; y WhatsApp (Meta), cuando eliges ese canal. Cada uno trata los datos según su propia política de privacidad.",
+            "Proveedores que hacen posible el sitio y el contacto: Hostinger, que aloja el sitio y presta el servicio de correo; y WhatsApp (Meta), cuando la conversación continúa por ese canal. Cada uno trata los datos según su propia política de privacidad.",
             "Profesionales de contabilidad y asesoría jurídica, cuando sea necesario para cumplir obligaciones legales relacionadas con un contrato.",
             "Autoridades públicas, cuando exista obligación legal, regulatoria u orden judicial."
           ],
@@ -200,7 +200,7 @@
         {
           "title": "4. Enlaces y sitios de terceros",
           "body": [
-            "Algunos proyectos tienen enlaces a demostraciones, repositorios o sitios de clientes. Esas direcciones son responsabilidad de sus titulares, pueden cambiar o dejar de estar disponibles sin aviso y siguen sus propias políticas."
+            "Algunos proyectos tienen enlaces a demostraciones o sitios de clientes. Esas direcciones son responsabilidad de sus titulares, pueden cambiar o dejar de estar disponibles sin aviso y siguen sus propias políticas."
           ]
         },
         {
@@ -248,8 +248,8 @@
       "summary": [
         "No se graba ninguna cookie, ni por este sitio ni por terceros.",
         "No hay herramientas de análisis, publicidad, redes sociales integradas ni rastreadores.",
-        "Solo dos preferencias quedan en tu navegador: tema e idioma.",
-        "Por eso, el sitio no muestra aviso de consentimiento de cookies."
+        "Solo tres preferencias quedan en tu navegador: tema, idioma y si ya viste el aviso de privacidad.",
+        "Por eso, el sitio no pide consentimiento: en la primera visita solo muestra un aviso informativo."
       ],
       "sections": [
         {
@@ -283,6 +283,12 @@
                 "Recordar el idioma elegido (portugués, inglés o español)",
                 "Hasta que borres los datos del sitio",
                 "Preferencia"
+              ],
+              [
+                "privacy-notice",
+                "Recordar que ya viste el aviso de privacidad, para no mostrarlo de nuevo",
+                "Hasta que borres los datos del sitio",
+                "Preferencia"
               ]
             ]
           },
@@ -293,7 +299,7 @@
         {
           "title": "4. Enlaces a otros sitios",
           "body": [
-            "Al hacer clic en enlaces a WhatsApp, correo, GitHub, LinkedIn o sitios de clientes, sales de este sitio. A partir de ahí, se aplican las políticas de cookies y de privacidad de esos servicios."
+            "Al hacer clic en enlaces de correo o de sitios de clientes, sales de este sitio. A partir de ahí, se aplican las políticas de cookies y de privacidad de esos servicios."
           ]
         },
         {

@@ -2,6 +2,7 @@ import { LazyMotion, MotionConfig } from 'motion/react';
 import { Outlet, ScrollRestoration } from 'react-router';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { PrivacyNotice } from './PrivacyNotice';
 
 const loadMotionFeatures = () => import('@/lib/motion-features').then((module) => module.default);
 
@@ -16,6 +17,7 @@ export function Layout() {
           </main>
           <Footer />
         </div>
+        <PrivacyNotice />
         <ScrollRestoration />
       </MotionConfig>
     </LazyMotion>

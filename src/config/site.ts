@@ -47,5 +47,5 @@ export const site: SiteConfig = {
   defaultLocale: 'pt-BR',
   document: '',
   city: '',
-  legalUpdatedAt: '2026-12-05',
+  legalUpdatedAt: '2026-12-12',
 };
